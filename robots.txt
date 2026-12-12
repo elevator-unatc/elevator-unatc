@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elevator-unatc.github.io/elevator-unatc/sitemap.xml
