@@ -760,13 +760,12 @@
       }
       .hero-scene {
         left: 0;
-        object-position: 62% 24%;
-        opacity: 0.65;
+        object-position: 73.5% 24%;
+        opacity: 0.68;
       }
       .hero::before {
         background:
-          linear-gradient(90deg, rgba(7, 10, 9, 0.88) 0%, rgba(7, 10, 9, 0.52) 60%, rgba(7, 10, 9, 0.28) 100%),
-          linear-gradient(180deg, rgba(7, 10, 9, 0.56) 0%, transparent 20%, transparent 72%, #0c1110 100%);
+          linear-gradient(180deg, rgba(7, 10, 9, 0.72) 0%, rgba(7, 10, 9, 0.36) 28%, rgba(7, 10, 9, 0.42) 66%, #0c1110 100%);
       }
       .hero-foot {
         flex-direction: column;
@@ -791,11 +790,12 @@
     .inline-cta-bar {
       position: relative;
       margin-top: 48px;
-      padding: 24px 28px 24px 32px;
+      padding: 24px 28px 24px 31px;
       background-color: var(--bg-card);
       border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-card);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -806,11 +806,10 @@
     .inline-cta-bar::before {
       content: "";
       position: absolute;
-      left: 14px;
-      top: 18px;
-      bottom: 18px;
-      width: 2px;
-      border-radius: 2px;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
       background-color: var(--accent);
     }
 
@@ -819,20 +818,24 @@
       font-size: 12px;
       font-variant-numeric: tabular-nums;
       color: var(--accent-soft);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .inline-cta-text {
       font-size: 14px;
+      line-height: 1.55;
       color: var(--text-primary);
     }
 
     @media (max-width: 640px) {
       .inline-cta-bar {
-        padding: 20px 20px 20px 26px;
+        flex-direction: column;
         align-items: stretch;
+        gap: 16px;
+        padding: 20px 20px 20px 23px;
       }
       .inline-cta-bar .btn-primary {
+        width: 100%;
         justify-content: center;
       }
     }
@@ -2499,7 +2502,7 @@
       </div>
     </section>
 
-    <!-- ====== 8. PARTENERI MEDIA & SOCIAL MEDIA ====== -->
+    <!-- ====== 8. PARTENERI & SOCIAL MEDIA ====== -->
     <section id="parteneri" class="section" data-floor-code="Etaj 8" data-floor-label="Parteneri">
       <div class="section-head">
         <h2 class="section-title">
@@ -2507,10 +2510,9 @@
         </h2>
       </div>
 
-      <h3 class="subsection-title">Parteneri media</h3>
+      <h3 class="subsection-title">Parteneri</h3>
       <div class="partners-soon js-reveal-group">
         <span class="partners-soon-title js-reveal-item">În curând</span>
-        <span class="partners-soon-note js-reveal-item">Lista partenerilor media va fi publicată înainte de premieră</span>
       </div>
 
       <h3 class="subsection-title">Canale social media</h3>
@@ -3254,15 +3256,15 @@
 
     // 5. Fluid Pixel Cursor Effect (adapted from @nestorrig/Fluid-Pixel-Cursor-Effect)
     (function initFluidPixelCursor() {
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (prefersReducedMotion || !finePointer) return;
+      if (prefersReducedMotion) return;
+      const isCoarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
       const config = {
-        SIM_RESOLUTION: 96,
+        SIM_RESOLUTION: isCoarse ? 64 : 96,
         PIXEL_SIZE: 14,
         VELOCITY_DISSIPATION: 0.78,
         DENSITY_DISSIPATION: 0.94,
-        PRESSURE_ITERATIONS: 10,
+        PRESSURE_ITERATIONS: isCoarse ? 8 : 10,
         SPLAT_FORCE: 18,
         SPLAT_RADIUS: 2.0,
         SPEED_RADIUS_GAIN: 0.04,
@@ -3549,22 +3551,53 @@
         }
       }
 
+      function handleMove(clientX, clientY, snap = false) {
+        if (!pointer.ready || snap) {
+          pointer.smoothX = pointer.prevX = pointer.targetX = clientX;
+          pointer.smoothY = pointer.prevY = pointer.targetY = clientY;
+          pointer.ready = true;
+        } else {
+          pointer.targetX = clientX;
+          pointer.targetY = clientY;
+        }
+        pointer.lastInputAt = performance.now();
+        startLoop();
+      }
+
       window.addEventListener(
         'mousemove',
+        (e) => handleMove(e.clientX, e.clientY, false),
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'touchstart',
         (e) => {
-          if (!pointer.ready) {
-            pointer.smoothX = pointer.prevX = pointer.targetX = e.clientX;
-            pointer.smoothY = pointer.prevY = pointer.targetY = e.clientY;
-            pointer.ready = true;
-          } else {
-            pointer.targetX = e.clientX;
-            pointer.targetY = e.clientY;
-          }
-          pointer.lastInputAt = performance.now();
-          startLoop();
+          const t = e.touches[0];
+          if (!t) return;
+          handleMove(t.clientX, t.clientY, true);
+          const nx = clamp(t.clientX / viewportW, 0, 1);
+          const ny = clamp(t.clientY / viewportH, 0, 1);
+          addSplat(nx, ny, 0, -0.35, config.SPLAT_RADIUS * 1.15, config.COLOR_BASE_INTENSITY * 0.85);
         },
         { passive: true }
       );
+
+      window.addEventListener(
+        'touchmove',
+        (e) => {
+          const t = e.touches[0];
+          if (!t) return;
+          handleMove(t.clientX, t.clientY, false);
+        },
+        { passive: true }
+      );
+
+      const endTouch = () => {
+        pointer.lastInputAt = 0;
+      };
+      window.addEventListener('touchend', endTouch, { passive: true });
+      window.addEventListener('touchcancel', endTouch, { passive: true });
 
       window.addEventListener('resize', resize, { passive: true });
       resize();
