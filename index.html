@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELEVATOR de Gabriel Pintilei — Examen de licență UNATC</title>
-  <meta name="description" content="ELEVATOR de Gabriel Pintilei, regia Denis-Gabriel Duma — examen de licență Regie de teatru, UNATC „I. L. Caragiale”, București. Premiera: 21 decembrie 2026. Sinopsis, distribuție și rezervare loc." />
+  <meta name="description" content="ELEVATOR de Gabriel Pintilei, regia Denis-Gabriel Duma — examen de licență Regie de teatru, UNATC „I. L. Caragiale”, București. Premiera: 21 decembrie 2026, ora 19:00, Sala Sava. Sinopsis, distribuție și rezervare loc." />
   <meta name="keywords" content="ELEVATOR, Gabriel Pintilei, UNATC, examen de licență, regie de teatru, Denis-Gabriel Duma, Dragoș-Andrei Tunaru, Cezara Gotcu, teatru București, dramAcum, rezervare loc, 21 decembrie 2026" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#070a09" />
@@ -20,8 +20,10 @@
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:url" content="https://elevator-unatc.github.io/elevator-unatc/" />
   <meta property="og:title" content="ELEVATOR de Gabriel Pintilei — Examen de licență UNATC" />
-  <meta property="og:description" content="Blocați într-un lift, doi adolescenți aflați la prima lor întâlnire. Regia: Denis-Gabriel Duma. UNATC „I. L. Caragiale”, București — Premiera: 21 decembrie 2026." />
-  <meta property="og:image" content="https://elevator-unatc.github.io/elevator-unatc/og-image.jpg" />
+  <meta property="og:description" content="Blocați într-un lift, doi adolescenți aflați la prima lor întâlnire. Regia: Denis-Gabriel Duma. UNATC „I. L. Caragiale”, București — Premiera: 21 decembrie 2026, ora 19:00, Sala Sava." />
+  <meta property="og:image" content="https://elevator-unatc.github.io/elevator-unatc/og-image.jpg?v=2" />
+  <meta property="og:image:secure_url" content="https://elevator-unatc.github.io/elevator-unatc/og-image.jpg?v=2" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ELEVATOR de Gabriel Pintilei — Dragoș-Andrei Tunaru și Cezara Gotcu, UNATC 21 decembrie 2026" />
@@ -29,8 +31,8 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ELEVATOR de Gabriel Pintilei — Examen de licență UNATC" />
-  <meta name="twitter:description" content="Examen de licență Regie de teatru, UNATC București. Regia: Denis-Gabriel Duma. Premiera: 21 decembrie 2026." />
-  <meta name="twitter:image" content="https://elevator-unatc.github.io/elevator-unatc/og-image.jpg" />
+  <meta name="twitter:description" content="Examen de licență Regie de teatru, UNATC București. Regia: Denis-Gabriel Duma. Premiera: 21 decembrie 2026, ora 19:00, Sala Sava." />
+  <meta name="twitter:image" content="https://elevator-unatc.github.io/elevator-unatc/og-image.jpg?v=2" />
 
   <!-- Structured Data (TheaterEvent) -->
   <script type="application/ld+json">
@@ -39,7 +41,7 @@
       "@type": "TheaterEvent",
       "name": "ELEVATOR de Gabriel Pintilei",
       "description": "Examen de licență Regie de teatru, UNATC „I. L. Caragiale”, București. Blocați într-un lift, doi adolescenți aflați la prima lor întâlnire se confruntă cu o situație pentru care nu sunt pregătiți.",
-      "startDate": "2026-12-21",
+      "startDate": "2026-12-21T19:00:00+02:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "inLanguage": "ro",
@@ -50,12 +52,12 @@
         "https://www.tiktok.com/@elevator.spectacol.unatc"
       ],
       "image": [
-        "https://elevator-unatc.github.io/elevator-unatc/og-image.jpg",
+        "https://elevator-unatc.github.io/elevator-unatc/og-image.jpg?v=2",
         "https://elevator-unatc.github.io/elevator-unatc/poster.jpg"
       ],
       "location": {
         "@type": "PerformingArtsTheater",
-        "name": "UNATC „I. L. Caragiale”, București",
+        "name": "Sala Sava, UNATC „I. L. Caragiale”, București",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "București",
@@ -316,31 +318,74 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       height: 36px;
       overflow: hidden;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 500;
+      color: var(--bg-abyss);
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
-      padding: 0 16px;
-      margin-left: 4px;
-      background: var(--bg-raised);
-      border: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+      padding: 0 14px;
+      margin-left: 6px;
+      background: var(--text-primary);
+      border: 1px solid var(--text-primary);
       border-radius: var(--radius-control);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .nav-links a.nav-cta:hover,
+    .nav-links a.nav-cta:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
     .nav-links a.nav-cta.is-active {
-      background: #22302c;
-      border-color: rgba(232, 238, 233, 0.28);
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
     }
 
-    .menu-toggle {
+    .nav-links a.nav-cta:active {
+      transform: scale(0.98);
+    }
+
+    .top-bar-mobile-actions {
       display: none;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      background-color: var(--text-primary);
+      color: var(--bg-abyss);
+      border: 1px solid var(--text-primary);
+      border-radius: var(--radius-control);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .mobile-cta:hover {
+      background-color: #ffffff;
+    }
+
+    .mobile-cta:active {
+      transform: scale(0.98);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       height: 36px;
       padding: 0 12px;
       background-color: var(--bg-raised);
@@ -365,6 +410,9 @@
       top: 56px;
       left: 0;
       right: 0;
+      max-height: calc(100dvh - 56px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       z-index: 115;
       background: rgba(12, 17, 16, 0.96);
       backdrop-filter: blur(12px);
@@ -389,7 +437,7 @@
     .mobile-drawer a {
       display: flex;
       align-items: center;
-      height: 40px;
+      height: 44px;
       padding: 0 12px;
       font-size: 15px;
       color: var(--text-secondary);
@@ -407,7 +455,7 @@
       margin-top: 8px;
       background-color: var(--text-primary);
       color: var(--bg-abyss);
-      font-weight: 500;
+      font-weight: 600;
       justify-content: center;
     }
 
@@ -415,11 +463,12 @@
       .nav-links {
         display: none;
       }
-      .menu-toggle {
+      .top-bar-mobile-actions {
         display: inline-flex;
       }
       .top-bar {
-        padding: 0 20px;
+        padding: 0 16px;
+        gap: 12px;
       }
     }
 
@@ -432,7 +481,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 96px 32px 40px;
+      padding: 88px 40px 40px;
       background-color: var(--bg-abyss);
       overflow: hidden;
       isolation: isolate;
@@ -447,11 +496,12 @@
 
     .hero-scene {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 7%;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 72% 28%;
+      object-position: 52% 26%;
       display: block;
       will-change: transform;
     }
@@ -463,7 +513,7 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(90deg, #070a09 0%, rgba(7, 10, 9, 0.92) 34%, rgba(7, 10, 9, 0.22) 64%, rgba(7, 10, 9, 0.14) 100%),
+        linear-gradient(90deg, #070a09 0%, #070a09 11%, rgba(7, 10, 9, 0.9) 38%, rgba(7, 10, 9, 0.18) 56%, rgba(7, 10, 9, 0.08) 100%),
         linear-gradient(180deg, rgba(7, 10, 9, 0.56) 0%, transparent 18%, transparent 76%, #0c1110 100%);
     }
 
@@ -471,15 +521,16 @@
       width: 100%;
       max-width: 1120px;
       margin: auto;
-      padding: 32px 0;
+      padding: 24px 0;
     }
 
     .hero-kicker {
+      max-width: 31rem;
       font-family: var(--font-mono);
       font-size: 13px;
       font-variant-numeric: tabular-nums;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-kicker .accent-date {
@@ -490,7 +541,7 @@
     /* STENCIL typography for ELEVATOR + atelier-north random scaleY char reveal */
     .hero-title {
       font-family: var(--font-stencil);
-      font-size: clamp(60px, 11.5vw, 138px);
+      font-size: clamp(56px, 9.8vw, 126px);
       font-weight: 400;
       line-height: 0.95;
       letter-spacing: 0.04em;
@@ -499,7 +550,7 @@
       text-shadow:
         -2px 0 0 rgba(124, 192, 179, 0.26),
         2px 0 0 rgba(70, 130, 120, 0.36);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-title .text-mask {
@@ -520,15 +571,15 @@
       font-weight: 500;
       line-height: 1.25;
       color: var(--text-primary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-subhead {
-      max-width: 34rem;
+      max-width: 28rem;
       font-size: 14px;
       line-height: 1.65;
       color: var(--text-secondary);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
@@ -606,16 +657,18 @@
       transform: translateY(115%);
     }
 
-    .btn-primary:hover .roll-default,
-    .btn-secondary:hover .roll-default,
-    .social-link:hover .roll-default {
-      transform: translateY(-115%);
-    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover .roll-default,
+      .btn-secondary:hover .roll-default,
+      .social-link:hover .roll-default {
+        transform: translateY(-115%);
+      }
 
-    .btn-primary:hover .roll-clone,
-    .btn-secondary:hover .roll-clone,
-    .social-link:hover .roll-clone {
-      transform: translateY(0%);
+      .btn-primary:hover .roll-clone,
+      .btn-secondary:hover .roll-clone,
+      .social-link:hover .roll-clone {
+        transform: translateY(0%);
+      }
     }
 
     .arrow-wrap {
@@ -644,24 +697,26 @@
       transform: translateY(-18px);
     }
 
-    .btn-primary:hover .arrow-down .arrow-default {
-      transform: translateY(18px);
-    }
-
-    .btn-primary:hover .arrow-down .arrow-clone {
-      transform: translateY(0);
-    }
-
     .arrow-diag .arrow-clone {
       transform: translate(-16px, 16px);
     }
 
-    .social-link:hover .arrow-diag .arrow-default {
-      transform: translate(16px, -16px);
-    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover .arrow-down .arrow-default {
+        transform: translateY(18px);
+      }
 
-    .social-link:hover .arrow-diag .arrow-clone {
-      transform: translate(0, 0);
+      .btn-primary:hover .arrow-down .arrow-clone {
+        transform: translateY(0);
+      }
+
+      .social-link:hover .arrow-diag .arrow-default {
+        transform: translate(16px, -16px);
+      }
+
+      .social-link:hover .arrow-diag .arrow-clone {
+        transform: translate(0, 0);
+      }
     }
 
     .hero-foot {
@@ -688,16 +743,84 @@
 
     @media (max-width: 768px) {
       .hero {
-        padding: 88px 20px 32px;
+        padding: 84px 20px 32px;
       }
       .hero-scene {
-        object-position: 64% 25%;
-        opacity: 0.72;
+        left: 0;
+        object-position: 62% 24%;
+        opacity: 0.65;
+      }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(7, 10, 9, 0.88) 0%, rgba(7, 10, 9, 0.52) 60%, rgba(7, 10, 9, 0.28) 100%),
+          linear-gradient(180deg, rgba(7, 10, 9, 0.56) 0%, transparent 20%, transparent 72%, #0c1110 100%);
       }
       .hero-foot {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        justify-content: center;
+      }
+    }
+
+    /* Inline mid-page reservation prompt */
+    .inline-cta-bar {
+      position: relative;
+      margin-top: 48px;
+      padding: 24px 28px 24px 32px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-card);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .inline-cta-bar::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      border-radius: 2px;
+      background-color: var(--accent);
+    }
+
+    .inline-cta-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-soft);
+      margin-bottom: 4px;
+    }
+
+    .inline-cta-text {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .inline-cta-bar {
+        padding: 20px 20px 20px 26px;
+        align-items: stretch;
+      }
+      .inline-cta-bar .btn-primary {
+        justify-content: center;
       }
     }
 
@@ -990,6 +1113,99 @@
       margin-top: 8px;
     }
 
+    /* Echipa despre spectacol — editorial portrait & voice cards */
+    .team-voices {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .voices-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .voice-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-frame);
+      padding: 28px 32px;
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    }
+
+    .voice-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .voice-card--with-photo {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .voice-photo {
+      background-color: var(--bg-abyss);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+    }
+
+    .voice-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .voice-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .voice-name {
+      font-family: var(--font-brutalist);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .voice-body p {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.78;
+      color: var(--text-secondary);
+      text-align: justify;
+      hyphens: auto;
+      margin-bottom: 14px;
+    }
+
+    .voice-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 720px) {
+      .voice-card {
+        padding: 24px;
+      }
+      .voice-card--with-photo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .voice-photo {
+        max-width: 240px;
+        aspect-ratio: 3 / 4;
+      }
+    }
+
     /* =========================================================
        04. CUVÂNTUL REGIZORULUI & 05. GABRIEL PINTILEI
        ========================================================= */
@@ -1169,7 +1385,8 @@
       .prose-paragraph,
       .reading-panel p,
       .author-bio p,
-      .critic-block p {
+      .critic-block p,
+      .voice-body p {
         text-align: left;
         hyphens: none;
       }
@@ -1394,15 +1611,18 @@
       <li class="nav-item"><a href="#context" class="nav-roll js-smooth-scroll"><span class="nav-roll-default">Context</span><span class="nav-roll-clone" aria-hidden="true">Context</span></a></li>
       <li class="nav-item"><a href="#galerie" class="nav-roll js-smooth-scroll"><span class="nav-roll-default">Galerie</span><span class="nav-roll-clone" aria-hidden="true">Galerie</span></a></li>
       <li class="nav-item"><a href="#parteneri" class="nav-roll js-smooth-scroll"><span class="nav-roll-default">Parteneri</span><span class="nav-roll-clone" aria-hidden="true">Parteneri</span></a></li>
-      <li class="nav-item"><a href="#rezervare" class="nav-cta js-smooth-scroll">Rezervare</a></li>
+      <li class="nav-item"><a href="#rezervare" class="nav-cta js-smooth-scroll">Rezervă loc</a></li>
     </ul>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">
-      <span id="menuToggleText">Meniu</span>
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>
-    </button>
+    <div class="top-bar-mobile-actions">
+      <a href="#rezervare" class="mobile-cta js-smooth-scroll">Rezervă loc</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+        <span id="menuToggleText">Meniu</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>
+      </button>
+    </div>
   </nav>
 
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" data-lenis-prevent>
     <ul>
       <li><a href="#sinopsis" class="js-smooth-scroll">Sinopsis</a></li>
       <li><a href="#distributia" class="js-smooth-scroll">Distribuția</a></li>
@@ -1432,7 +1652,7 @@
 
     <div class="hero-inner">
       <p class="hero-kicker js-hero-fade">
-        Examen de licență – Regie de teatru &middot; <span class="accent-date">21 decembrie 2026</span>
+        Examen de licență – Regie de teatru &middot; <span class="accent-date">21 decembrie 2026, 19:00</span> &middot; Sala Sava
       </p>
       <h1 class="hero-title js-fv-title">
         <span class="text-mask">ELEVATOR</span>
@@ -1486,13 +1706,10 @@
             Blocați într-un lift, doi adolescenți aflați la prima lor întâlnire se confruntă cu o situație pentru care nu sunt pregătiți. El caută repere, evaluează la rece, măsoară și calculează, în timp ce ea citește clipa prin căldură, intuiție și vibrație emoțională. Opresiunea spațiului din care nu mai există retragere este contrabalansată de apropierea fragilă și sinceră care se naște între cei doi.
           </p>
           <p class="prose-paragraph js-reveal-item">
-            Mediul înșeală privirea: un colț se adâncește sau se strânge pe nesimțite, distanțele dintre cei doi se modifică fără ca vreunul să se miște, iar timpul încetează să mai curgă liniar. O clipă de ezitare se lungește până la golire, zilele se comprimă sau se dilată.
+            Mediul înșeală privirea: un colț se adâncește sau se strânge pe nesimțite, distanțele dintre cei doi se modifică fără ca vreunul să se miște, iar timpul încetează să mai curgă liniar. O clipă de ezitare se lungește până la golire, orele se comprimă sau se dilată.
           </p>
           <p class="prose-paragraph js-reveal-item">
-            Stângăcia, tăcerile, rușinea și dorința cresc odată cu neputința de a schimba realitatea înconjurătoare. Cei doi descoperă o tandrețe nouă, o complicitate neașteptată tocmai când pragul de rezistență fizică își atinge limita. Pe măsură ce energiile se epuizează, deznodământul devine inevitabil.
-          </p>
-          <p class="prose-paragraph js-reveal-item">
-            Moartea nu intervine ca o oprire arbitrară a unui început, ci ca finalitatea naturală a oricărei relații. Povestea lor începe, se desfășoară și se sfârșește în același spațiu fără ieșire.
+            Stângăcia, tăcerile, rușinea și dorința cresc odată cu neputința de a schimba realitatea înconjurătoare. Într-un spațiu din care nu pare să existe ieșire, cei doi descoperă o tandrețe nouă și o complicitate neașteptată, forțați să își testeze limitele și să afle cât de departe poate merge o poveste care începe între patru pereți.
           </p>
         </div>
 
@@ -1553,16 +1770,12 @@
         <div class="card js-reveal-item">
           <div class="card-role">Regie</div>
           <div class="card-name">Denis-Gabriel Duma</div>
-          <p class="card-meta">
+          <p class="card-meta">licență anul IV regie de teatru, UNATC</p>
+          <p class="card-submeta">
             clasa conf. univ. dr. Radu Apostol,<br />
             lect. univ. dr. Răsvana Cernat,<br />
             lect. univ. dr. Diana Păcurar
           </p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Asistență de regie</div>
-          <div class="card-name">Ionuț Ionescu</div>
-          <p class="card-meta">licență anul II teatrologie, UNATC</p>
         </div>
         <div class="card js-reveal-item">
           <div class="card-role">Scenografie</div>
@@ -1582,13 +1795,124 @@
         <div class="card js-reveal-item">
           <div class="card-role">Sound design</div>
           <div class="card-name">Florin Imbrișcă</div>
-          <p class="card-meta">staff UNATC</p>
+          <p class="card-meta">master anul II, master design lumină și sunet, UNATC</p>
+        </div>
+        <div class="card js-reveal-item">
+          <div class="card-role">Fotograf</div>
+          <div class="card-name">Laurențiu Manolescu</div>
+          <p class="card-meta">absolvent imagine film, UNATC</p>
+        </div>
+        <div class="card js-reveal-item">
+          <div class="card-role">Asistență de regie</div>
+          <div class="card-name">Ionuț Ionescu</div>
+          <p class="card-meta">licență anul II teatrologie, UNATC</p>
         </div>
         <div class="card js-reveal-item">
           <div class="card-role">Web design</div>
           <div class="card-name">Nicoleta Ciaușu</div>
           <p class="card-meta">site-ul spectacolului</p>
         </div>
+      </div>
+
+      <div class="team-voices">
+        <h3 class="subsection-title">Echipa despre spectacol</h3>
+        <div class="voices-list js-reveal-group">
+          <article class="voice-card voice-card--with-photo js-reveal-item">
+            <div class="voice-photo">
+              <img
+                src="team-dragos.jpg"
+                alt="Portret Dragoș-Andrei Tunaru"
+                width="800"
+                height="1200"
+                loading="lazy"
+              />
+            </div>
+            <div class="voice-body">
+              <div class="voice-role">El &middot; Distribuție</div>
+              <h4 class="voice-name">Dragoș-Andrei Tunaru</h4>
+              <p>
+                Teatrul m-a ajutat din multe puncte de vedere și în formarea mea ca și om. Simțeam de multe ori că sunt cu capul în nori și nu mă puteam concentra la ce aveam de făcut. Tot acest proces și lucru cu mine, m-a adus cu picioarele pe pământ și am realizat că sunt mult mai capabil și că mă pot descurca singur în momentele grele.
+              </p>
+              <p>
+                „Elevator” a fost a doua mea regie dar și cea mai importantă care m-a trecut prin toate stările posibile. Nu mi-am imaginat că într-o situație de genul se pot întâmpla acțiuni care te determină să uiți de tot ceea ce știi tu despre tine și limitările tale. Ai grijă când intri într-un lift de acum încolo:)
+              </p>
+            </div>
+          </article>
+
+          <article class="voice-card js-reveal-item">
+            <div class="voice-body">
+              <div class="voice-role">Ea &middot; Distribuție</div>
+              <h4 class="voice-name">Cezara (Arazec) Gotcu</h4>
+              <p>
+                Mereu mi-am dorit să creez emoție. În teatru îmi pun sufletul pe tavă, caut mereu să fiu în acțiune, să construiesc, să descopăr, să am ceva de făcut. Unii ar spune că mă refugiez în muncă și proiecte, dar acesta este modul meu de a funcționa, de a mă exprima și, poate, de a mă simți cel mai viu.
+              </p>
+              <p>
+                „Elevator” este un început pentru mine. Un proiect provocator, care m-a făcut să mă redescopăr pe mine, cea din adolescență. Un spațiu închis în care, paradoxal, se construiește o întreagă lume.
+              </p>
+            </div>
+          </article>
+
+          <article class="voice-card voice-card--with-photo js-reveal-item">
+            <div class="voice-photo">
+              <img
+                src="team-ionut.jpg"
+                alt="Portret Ionuț Ionescu"
+                width="800"
+                height="1187"
+                loading="lazy"
+              />
+            </div>
+            <div class="voice-body">
+              <div class="voice-role">Asistență de regie</div>
+              <h4 class="voice-name">Ionuț Ionescu</h4>
+              <p>
+                Simt Elevator ca fiind personal, propriu, intim. Vorbește despre tinerețea mea, despre incertitudinea și confuzia pe care o simțeam în acea perioadă. Etapa de cercetare pentru acest spectacol m-a făcut să rememorez și să analizez aspecte ale vieții mele la care nu m-am gândit de multă vreme.
+              </p>
+              <p>
+                Nu pot fi decât recunoscător echipei conduse de Denis pentru invitația de a lucra la acest proiect. Sunt tineri adulți cu minți deschise și pline de curiozitate - pentru ei totul e posibil, aici și acum. Este reconfortant că un text contemporan mie poate vorbi azi cu vocea lor, cu gândirea lor, despre problemele lor. Mă bucură să observ că distanța dintre mine și generația lor nu e chiar așa mare – suntem la fel de tineri.
+              </p>
+            </div>
+          </article>
+
+          <article class="voice-card voice-card--with-photo js-reveal-item">
+            <div class="voice-photo">
+              <img
+                src="team-stefania.jpg"
+                alt="Portret Aniela-Ștefania Ene"
+                width="800"
+                height="1199"
+                loading="lazy"
+              />
+            </div>
+            <div class="voice-body">
+              <div class="voice-role">Costume</div>
+              <h4 class="voice-name">Aniela-Ștefania Ene</h4>
+              <p>
+                Sunt studentă în anul al II-lea la Design Vestimentar, în cadrul UNArte București, iar apropierea mea de lumea modei a pornit din atracția de a face ceva diferit și din dorința de a sparge anumite stereotipuri ale acestei lumi. Sunt pasionată de avangardă și de tot ceea ce înseamnă experiment și ieșirea din tipare. Mă atrage în special ideea de expansiune a corpului și a sufletului prin intermediul hainelor, felul în care pot transmite lucruri pe care uneori nu le putem exprima în cuvinte. În proiectele mele pentru facultate am încercat de multe ori să scot la iveală amintiri și experiențe personale, atât bune, cât și mai puțin bune, pe care le-am transformat în costume.
+              </p>
+              <p>
+                Rezonez cu piesa „Elevator” mai ales prin partea ei tragică și prin melancolia pe care o transmite. M-a inspirat ideea felului în care două suflete sau două minți se pot extinde într-un spațiu atât de îngust, în ciuda faptului că trupurile lor sunt captive acolo. Mă atrage contrastul dintre apropierea lor emoțională și degradarea treptată a corpurilor, dar și felul în care toate experiențele și emoțiile trăite în acel spațiu ajung să îi schimbe. Cred că această latură a piesei se leagă foarte mult de felul în care îmi place mie să lucrez cu hainele și să transmit prin ele povești și stări personale.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="inline-cta-bar js-reveal-group">
+        <div class="js-reveal-item">
+          <div class="inline-cta-kicker">21 decembrie 2026, 19:00 &middot; Sala Sava, UNATC</div>
+          <p class="inline-cta-text">Vrei să vii la premieră? Rezervă-ți locul direct în formular.</p>
+        </div>
+        <a class="btn-primary js-smooth-scroll js-reveal-item" href="#rezervare">
+          <span class="roll-wrap">
+            <span class="roll-default">Rezervă-ți locul</span>
+            <span class="roll-clone" aria-hidden="true">Rezervă-ți locul</span>
+          </span>
+          <span class="arrow-wrap arrow-down" aria-hidden="true">
+            <svg class="arrow-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <svg class="arrow-clone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -1673,10 +1997,10 @@
       <div class="context-block js-reveal-group">
         <h3 class="subsection-title js-reveal-item">Mișcarea și manifestul dramAcum</h3>
         <p class="prose-paragraph js-reveal-item">
-          Fondat la începutul anilor 2000 de regizorii Andreea Vălean, Gianina Cărbunariu, Radu Apostol și Alexandru Berceanu, alături de teatrologul Nicolae Mandea, dramAcum a schimbat felul în care se scrie și se montează dramaturgia contemporană în România. Programul a pornit de la nevoia urgentă de a aduce pe scenă „teatrul prezentului” — texte ancorate direct în tensiunile, ritmurile și realitățile imediate ale societății —, oferindu-le autorilor un cadru real de lucru prin ateliere, lecturi publice și producții asumate.
+          Fondat la începutul anilor 2000 de regizorii Andreea Vălean, Gianina Cărbunariu, Radu Apostol și Alexandru Berceanu, alături de profesorul Nicolae Mandea, dramAcum a schimbat felul în care se scrie și se montează dramaturgia contemporană în România. Programul a pornit de la nevoia urgentă de a aduce pe scenă „teatrul prezentului” — texte ancorate direct în tensiunile, ritmurile și realitățile imediate ale societății — oferindu-le autorilor un cadru real de lucru prin ateliere, lecturi publice și producții asumate.
         </p>
         <p class="prose-paragraph js-reveal-item">
-          Dincolo de o simplă platformă de lansare, dramAcum a funcționat ca un laborator artistic și un spațiu de afirmare pentru o întreagă generație de dramaturgi și regizori care au redefinit peisajul teatral post-2000. Prin deschiderea spre teme incomode, limbaje directe și forme scenice vii, colectivul a contribuit decisiv la legitimarea textului dramatic românesc actual atât în spațiul independent, cât și în repertoriul mai larg al teatrului contemporan.
+          Acest nou val al dramaturgiei românești s-a intersectat fertil și cu energia estetică a curentului „in-yer-face theatre”, regăsită în frontalitatea limbajului, în disconfortul asumat al temelor sociale și intime și în refuzul convențiilor comode, adaptate însă la realitățile și ironia spațiului românesc post-comunist.
         </p>
 
         <blockquote class="manifesto-quote js-reveal-item">
@@ -1684,10 +2008,10 @@
         </blockquote>
 
         <p class="prose-paragraph js-reveal-item">
-          Această deschidere s-a intersectat fertil și cu energia estetică a mișcării „in-yer-face theatre”, regăsită în frontalitatea limbajului, în disconfortul asumat al temelor sociale și intime și în refuzul convențiilor comode, adaptate însă la realitățile și ironia spațiului românesc post-comunist.
+          Dincolo de o simplă platformă de lansare, dramAcum a funcționat ca un laborator artistic și un spațiu de afirmare pentru o întreagă generație de dramaturgi și regizori care au redefinit peisajul teatral post-2000. Colectivul a contribuit decisiv la legitimarea textului dramatic românesc actual atât în spațiul independent, cât și în repertoriul mai larg al teatrului contemporan. În perioada de început, acest demers și-a găsit un sprijin concret la Teatrul Foarte Mic din București, unde multe dintre textele dezvoltate în cadrul mișcării au prins viață pe scenă.
         </p>
         <p class="prose-paragraph js-reveal-item">
-          <strong>dramAcum</strong> a adus în prim-plan voci esențiale ale dramaturgiei și regiei contemporane — precum Mihaela Michailov, Ștefan Peca, Gabriel Pintilei, Vera Ion, Cristi Juncu, Ioana Moldovan sau însăși Gianina Cărbunariu și Andreea Vălean —, autori ale căror texte au deschis noi teritorii tematice și estetice pe scena românească.
+          Alături de prezențe fondatoare precum Gianina Cărbunariu („Irealități din estul sălbatic imediat”) și Andreea Vălean („Eu când vreau să fluier, fluier”), <strong>dramAcum</strong> a adus în prim-plan voci esențiale ale dramaturgiei și regiei contemporane — Mihaela Michailov, Ștefan Peca, Gabriel Pintilei, Vera Ion, Cristi Juncu, Ioana Moldovan și Maria Manolescu — autori ale căror texte au deschis noi teritorii tematice și estetice pe scena românească.
         </p>
       </div>
 
@@ -1704,7 +2028,7 @@
           Această oprire bruscă între etaje a funcționat ca o radiografie a generației de tranziție postdecembristă, prinsă între moștenirea părinților și un viitor încă neclar.
         </p>
         <p class="prose-paragraph js-reveal-item">
-          Devenit un reper al scenei independente prin montarea de la Green Hours (2006), spectacolul și-a prelungit ecoul și în cinema, inspirând filmul omonim din 2008 al lui George Dorobanțu, premiat la TIFF și Karlovy Vary.
+          Devenit un reper al scenei independente prin montările de la Teatrul Foarte Mic (2005) și Green Hours (2006), spectacolul și-a prelungit ecoul și în cinema, inspirând filmul omonim din 2008 al lui George Dorobanțu, premiat la TIFF și Karlovy Vary.
         </p>
       </div>
 
@@ -1780,6 +2104,23 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="inline-cta-bar js-reveal-group">
+        <div class="js-reveal-item">
+          <div class="inline-cta-kicker">Intrare pe bază de rezervare &middot; Sala Sava, UNATC</div>
+          <p class="inline-cta-text">Locurile sunt limitate — completează formularul în mai puțin de un minut.</p>
+        </div>
+        <a class="btn-primary js-smooth-scroll js-reveal-item" href="#rezervare">
+          <span class="roll-wrap">
+            <span class="roll-default">Rezervă-ți locul</span>
+            <span class="roll-clone" aria-hidden="true">Rezervă-ți locul</span>
+          </span>
+          <span class="arrow-wrap arrow-down" aria-hidden="true">
+            <svg class="arrow-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            <svg class="arrow-clone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -1875,7 +2216,7 @@
 
       <div class="form-frame">
         <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSdvYUzSdUs0PD8pNK4Ua2Gha66UJVu3KMHdDA6teY5acSJ6HA/viewform?pli=1"
+          src="https://docs.google.com/forms/d/e/1FAIpQLScGkEEZfB4tbDrB8GbFYbskUh4i3qMCyGx-liYttwg2T69Y7Q/viewform?embedded=true"
           title="Formular de rezervare — Elevator"
           loading="lazy"
         >
@@ -2015,40 +2356,7 @@
         gsap.ticker.lagSmoothing(0);
       }
 
-      let isAutoScrolling = false;
-
-      // B. Smart Hide/Show Top Bar (atelier-north displayHeader)
-      (function displayHeader() {
-        const header = document.querySelector('.js-header');
-        const items = header.querySelectorAll('.nav-item');
-        let isHidden = false;
-        let anim;
-
-        ScrollTrigger.create({
-          start: 0,
-          end: 'max',
-          onUpdate: (self) => {
-            if (isAutoScrolling || isMenuOpen) return;
-            if (self.direction === 1 && window.scrollY > 120 && !isHidden) {
-              isHidden = true;
-              anim?.kill();
-              anim = gsap.to(header, {
-                y: -(header.offsetHeight + 6),
-                duration: 0.42,
-                ease: 'power3.inOut',
-              });
-            }
-            if (self.direction === -1 && isHidden) {
-              isHidden = false;
-              anim?.kill();
-              gsap.set(items, { y: -24, opacity: 0 });
-              anim = gsap.timeline()
-                .to(header, { y: 0, duration: 0.42, ease: 'power3.out' })
-                .to(items, { y: 0, opacity: 1, duration: 0.45, stagger: 0.04, ease: 'power3.out' }, '<0.06');
-            }
-          },
-        });
-      })();
+      // B. Top Bar stays permanently pinned so "Rezervă loc" and navigation are always accessible
 
       // C. Kinetic Rolling Nav Hover (atelier-north headerHover)
       (function headerHover() {
@@ -2085,20 +2393,22 @@
         menuToggle.setAttribute('aria-expanded', String(open));
         menuToggleText.textContent = open ? 'Închide' : 'Meniu';
 
+        gsap.killTweensOf([mobileDrawer, drawerLinks]);
+
         if (open) {
           lenis?.stop();
-          gsap.to(mobileDrawer, { opacity: 1, rotate: 0, y: 0, pointerEvents: 'auto', duration: 0.65, ease: 'power4.out' });
-          gsap.to(drawerLinks, { yPercent: 0, duration: 0.6, stagger: 0.04, ease: 'power4.out' });
+          gsap.to(mobileDrawer, { opacity: 1, rotate: 0, y: 0, pointerEvents: 'auto', duration: 0.55, ease: 'power4.out' });
+          gsap.to(drawerLinks, { yPercent: 0, duration: 0.5, stagger: 0.035, ease: 'power4.out' });
         } else {
-          gsap.to(drawerLinks, { yPercent: 100, duration: 0.35, ease: 'power3.in' });
+          lenis?.start();
+          gsap.to(drawerLinks, { yPercent: 100, duration: 0.28, ease: 'power3.in' });
           gsap.to(mobileDrawer, {
             opacity: 0,
             rotate: -6,
             y: -12,
             pointerEvents: 'none',
-            duration: 0.5,
+            duration: 0.36,
             ease: 'power3.out',
-            onComplete: () => lenis?.start(),
           });
         }
       };
@@ -2117,17 +2427,16 @@
           if (!target) return;
           e.preventDefault();
           if (isMenuOpen) setMenuState(false);
-          isAutoScrolling = true;
           if (lenis) {
+            lenis.start();
             lenis.scrollTo(target, {
               offset: -56,
               duration: 1.05,
+              force: true,
               easing: (t) => 1 - Math.pow(1 - t, 2),
-              onComplete: () => { isAutoScrolling = false; },
             });
           } else {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            setTimeout(() => { isAutoScrolling = false; }, 900);
           }
         });
       });
@@ -2135,12 +2444,12 @@
       document.querySelectorAll('.js-back-to-top').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
-          isAutoScrolling = true;
+          if (isMenuOpen) setMenuState(false);
           if (lenis) {
-            lenis.scrollTo(0, { duration: 1.2, onComplete: () => { isAutoScrolling = false; } });
+            lenis.start();
+            lenis.scrollTo(0, { duration: 1.2, force: true });
           } else {
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => { isAutoScrolling = false; }, 800);
           }
         });
       });
@@ -2422,15 +2731,27 @@
         document.body.classList.remove('is-loading');
       });
       const menuToggle = document.getElementById('menuToggle');
+      const menuToggleText = document.getElementById('menuToggleText');
       const mobileDrawer = document.getElementById('mobileDrawer');
+      const setFallbackMenu = (open) => {
+        if (!mobileDrawer || !menuToggle) return;
+        mobileDrawer.style.opacity = open ? '1' : '0';
+        mobileDrawer.style.pointerEvents = open ? 'auto' : 'none';
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        menuToggle.setAttribute('aria-expanded', String(open));
+        if (menuToggleText) menuToggleText.textContent = open ? 'Închide' : 'Meniu';
+      };
       menuToggle?.addEventListener('click', () => {
-        const isOpen = mobileDrawer.style.opacity === '1';
-        mobileDrawer.style.opacity = isOpen ? '0' : '1';
-        mobileDrawer.style.pointerEvents = isOpen ? 'none' : 'auto';
+        const isOpen = mobileDrawer?.style.opacity === '1';
+        setFallbackMenu(!isOpen);
+      });
+      mobileDrawer?.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', () => setFallbackMenu(false));
       });
       document.querySelectorAll('.js-back-to-top').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
+          setFallbackMenu(false);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
