@@ -1048,6 +1048,26 @@
       gap: 16px;
     }
 
+    @media (min-width: 901px) {
+      .team-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .team-grid > .card {
+        grid-column: span 2;
+      }
+      /* Center a 2-card bottom row (e.g. 8 members) */
+      .team-grid > .card:nth-child(3n + 1):nth-last-child(2) {
+        grid-column: 2 / span 2;
+      }
+      .team-grid > .card:nth-child(3n + 2):last-child {
+        grid-column: 4 / span 2;
+      }
+      /* Center a 1-card bottom row if count changes later */
+      .team-grid > .card:nth-child(3n + 1):last-child {
+        grid-column: 3 / span 2;
+      }
+    }
+
     @media (max-width: 900px) {
       .team-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1062,17 +1082,88 @@
     }
 
     .card {
+      display: flex;
+      flex-direction: column;
       background-color: var(--bg-card);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-card);
-      padding: 24px;
-      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+      padding: 16px;
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
     .card:hover {
       background-color: var(--bg-raised);
       border-color: var(--hairline-strong);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .card--interactive {
+      cursor: pointer;
+      border-color: rgba(124, 192, 179, 0.22);
+    }
+
+    .card--interactive:hover {
+      border-color: rgba(124, 192, 179, 0.48);
+    }
+
+    .card-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-abyss);
+      border: 1px solid var(--hairline);
+      margin-bottom: 18px;
+    }
+
+    .card-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 66%, rgba(12, 17, 16, 0.45) 100%);
+      pointer-events: none;
+    }
+
+    .card-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .card--interactive:hover .card-photo img {
+      transform: scale(1.03);
+    }
+
+    .card-photo--placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(70, 130, 120, 0.14), transparent 68%),
+        var(--bg-abyss);
+    }
+
+    .card-photo--placeholder::after {
+      display: none;
+    }
+
+    .card-monogram {
+      font-family: var(--font-brutalist);
+      font-size: 42px;
+      letter-spacing: 0.08em;
+      color: rgba(159, 178, 171, 0.28);
+      user-select: none;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0 6px 6px;
     }
 
     .card-role {
@@ -1093,11 +1184,11 @@
       letter-spacing: 0.02em;
       line-height: 1.15;
       color: var(--text-primary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card-cast .card-name {
-      font-size: 30px;
+      font-size: 28px;
     }
 
     .card-meta {
@@ -1113,39 +1204,123 @@
       margin-top: 8px;
     }
 
-    /* Echipa despre spectacol — editorial portrait & voice cards */
-    .team-voices {
-      margin-top: 56px;
-      padding-top: 48px;
-      border-top: 1px solid var(--hairline);
+    .card-action {
+      margin-top: auto;
+      padding-top: 18px;
     }
 
-    .voices-list {
-      display: grid;
-      gap: 20px;
+    .card-story-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 38px;
+      padding: 0 14px;
+      background-color: rgba(70, 130, 120, 0.16);
+      border: 1px solid rgba(124, 192, 179, 0.36);
+      border-radius: var(--radius-control);
+      color: var(--accent-mist);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
     }
 
-    .voice-card {
+    .card-story-btn .icon {
+      transition: transform var(--dur-fast) var(--ease);
+    }
+
+    .card--interactive:hover .card-story-btn,
+    .card-story-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    .card--interactive:hover .card-story-btn .icon,
+    .card-story-btn:hover .icon {
+      transform: translateX(3px);
+    }
+
+    /* =========================================================
+       MEMBER STORY MODAL
+       ========================================================= */
+    .member-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(5, 8, 7, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease), visibility 0.24s var(--ease);
+    }
+
+    .member-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .member-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: var(--bg-card);
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-frame);
-      padding: 28px 32px;
-      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      transform: translateY(14px) scale(0.985);
+      transition: transform 0.28s var(--ease);
     }
 
-    .voice-card:hover {
-      border-color: var(--hairline-strong);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    .member-modal.is-open .member-modal-dialog {
+      transform: translateY(0) scale(1);
     }
 
-    .voice-card--with-photo {
+    .member-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-raised);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-control);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    }
+
+    .member-modal-close:hover {
+      background-color: #24332e;
+      border-color: rgba(232, 238, 233, 0.32);
+    }
+
+    .member-modal-grid {
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: 32px;
+      padding: 32px;
       align-items: start;
     }
 
-    .voice-photo {
+    .member-modal-photo {
       background-color: var(--bg-abyss);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-card);
@@ -1153,32 +1328,45 @@
       aspect-ratio: 2 / 3;
     }
 
-    .voice-photo img {
+    .member-modal-photo img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 18%;
     }
 
-    .voice-role {
+    .member-modal-body {
+      padding-right: 36px;
+    }
+
+    .member-modal-role {
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--accent-soft);
       margin-bottom: 6px;
     }
 
-    .voice-name {
+    .member-modal-name {
       font-family: var(--font-brutalist);
-      font-size: 26px;
+      font-size: clamp(26px, 3vw, 34px);
       font-weight: 400;
       letter-spacing: 0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
       color: var(--text-primary);
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
 
-    .voice-body p {
+    .member-modal-meta {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .member-modal-story p {
       font-family: var(--font-body);
       font-size: 14px;
       line-height: 1.78;
@@ -1188,21 +1376,25 @@
       margin-bottom: 14px;
     }
 
-    .voice-body p:last-child {
+    .member-modal-story p:last-child {
       margin-bottom: 0;
     }
 
     @media (max-width: 720px) {
-      .voice-card {
-        padding: 24px;
+      .member-modal {
+        padding: 16px;
       }
-      .voice-card--with-photo {
+      .member-modal-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+        padding: 24px 20px;
       }
-      .voice-photo {
-        max-width: 240px;
+      .member-modal-photo {
+        max-width: 220px;
         aspect-ratio: 3 / 4;
+      }
+      .member-modal-body {
+        padding-right: 0;
       }
     }
 
@@ -1386,7 +1578,7 @@
       .reading-panel p,
       .author-bio p,
       .critic-block p,
-      .voice-body p {
+      .member-modal-story p {
         text-align: left;
         hyphens: none;
       }
@@ -1739,18 +1931,40 @@
       </div>
 
       <div class="cast-grid js-reveal-group">
-        <div class="card card-cast js-reveal-item">
-          <div class="card-role">El</div>
-          <div class="card-name">Dragoș-Andrei Tunaru</div>
-          <p class="card-meta">licență anul II actorie, UNATC</p>
-          <p class="card-submeta">clasa prof. univ. dr. Mircea Gheorghiu</p>
-        </div>
-        <div class="card card-cast js-reveal-item">
-          <div class="card-role">Ea</div>
-          <div class="card-name">Cezara (Arazec) Gotcu</div>
-          <p class="card-meta">licență anul II păpuși-marionete, UNATC</p>
-          <p class="card-submeta">clasa lect. univ. dr. Dana Voicu</p>
-        </div>
+        <article class="card card-cast card--interactive js-reveal-item" data-member="dragos">
+          <div class="card-photo">
+            <img src="team-dragos.jpg" alt="Portret Dragoș-Andrei Tunaru" width="800" height="1200" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">El</div>
+            <div class="card-name">Dragoș-Andrei Tunaru</div>
+            <p class="card-meta">licență anul II actorie, UNATC</p>
+            <p class="card-submeta">clasa prof. univ. dr. Mircea Gheorghiu</p>
+            <div class="card-action">
+              <button class="card-story-btn" type="button" data-member-open="dragos">
+                <span>Despre spectacol</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="card card-cast card--interactive js-reveal-item" data-member="cezara">
+          <div class="card-photo">
+            <img src="team-cezara.jpg" alt="Portret Cezara (Arazec) Gotcu" width="800" height="1201" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Ea</div>
+            <div class="card-name">Cezara (Arazec) Gotcu</div>
+            <p class="card-meta">licență anul II păpuși-marionete, UNATC</p>
+            <p class="card-submeta">clasa lect. univ. dr. Dana Voicu</p>
+            <div class="card-action">
+              <button class="card-story-btn" type="button" data-member-open="cezara">
+                <span>Despre spectacol</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1767,135 +1981,109 @@
       </div>
 
       <div class="team-grid js-reveal-group">
-        <div class="card js-reveal-item">
-          <div class="card-role">Regie</div>
-          <div class="card-name">Denis-Gabriel Duma</div>
-          <p class="card-meta">licență anul IV regie de teatru, UNATC</p>
-          <p class="card-submeta">
-            clasa conf. univ. dr. Radu Apostol,<br />
-            lect. univ. dr. Răsvana Cernat,<br />
-            lect. univ. dr. Diana Păcurar
-          </p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Scenografie</div>
-          <div class="card-name">Tudor Iordăchescu</div>
-          <p class="card-meta">absolvent arhitectură, UAUIM</p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Costume</div>
-          <div class="card-name">Aniela-Ștefania Ene</div>
-          <p class="card-meta">licență anul II, modă - design vestimentar, UNArte</p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Lighting design</div>
-          <div class="card-name">Milena Muranyi</div>
-          <p class="card-meta">absolventă master design lumină și sunet, UNATC</p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Sound design</div>
-          <div class="card-name">Florin Imbrișcă</div>
-          <p class="card-meta">master anul II, master design lumină și sunet, UNATC</p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Fotograf</div>
-          <div class="card-name">Laurențiu Manolescu</div>
-          <p class="card-meta">absolvent imagine film, UNATC</p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Asistență de regie</div>
-          <div class="card-name">Ionuț Ionescu</div>
-          <p class="card-meta">licență anul II teatrologie, UNATC</p>
-        </div>
-        <div class="card js-reveal-item">
-          <div class="card-role">Web design</div>
-          <div class="card-name">Nicoleta Ciaușu</div>
-          <p class="card-meta">site-ul spectacolului</p>
-        </div>
-      </div>
-
-      <div class="team-voices">
-        <h3 class="subsection-title">Echipa despre spectacol</h3>
-        <div class="voices-list js-reveal-group">
-          <article class="voice-card voice-card--with-photo js-reveal-item">
-            <div class="voice-photo">
-              <img
-                src="team-dragos.jpg"
-                alt="Portret Dragoș-Andrei Tunaru"
-                width="800"
-                height="1200"
-                loading="lazy"
-              />
+        <article class="card card--interactive js-reveal-item" data-member="denis">
+          <div class="card-photo">
+            <img src="team-denis.jpg" alt="Portret Denis-Gabriel Duma" width="682" height="1024" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Regie</div>
+            <div class="card-name">Denis-Gabriel Duma</div>
+            <p class="card-meta">licență anul IV regie de teatru, UNATC</p>
+            <p class="card-submeta">
+              clasa conf. univ. dr. Radu Apostol,<br />
+              lect. univ. dr. Răsvana Cernat,<br />
+              lect. univ. dr. Diana Păcurar
+            </p>
+            <div class="card-action">
+              <button class="card-story-btn" type="button" data-member-open="denis">
+                <span>Despre spectacol</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
             </div>
-            <div class="voice-body">
-              <div class="voice-role">El &middot; Distribuție</div>
-              <h4 class="voice-name">Dragoș-Andrei Tunaru</h4>
-              <p>
-                Teatrul m-a ajutat din multe puncte de vedere și în formarea mea ca și om. Simțeam de multe ori că sunt cu capul în nori și nu mă puteam concentra la ce aveam de făcut. Tot acest proces și lucru cu mine, m-a adus cu picioarele pe pământ și am realizat că sunt mult mai capabil și că mă pot descurca singur în momentele grele.
-              </p>
-              <p>
-                „Elevator” a fost a doua mea regie dar și cea mai importantă care m-a trecut prin toate stările posibile. Nu mi-am imaginat că într-o situație de genul se pot întâmpla acțiuni care te determină să uiți de tot ceea ce știi tu despre tine și limitările tale. Ai grijă când intri într-un lift de acum încolo:)
-              </p>
+          </div>
+        </article>
+        <article class="card js-reveal-item">
+          <div class="card-photo">
+            <img src="team-tudor.jpg?v=2" alt="Portret Tudor Iordăchescu" width="604" height="862" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Scenografie</div>
+            <div class="card-name">Tudor Iordăchescu</div>
+            <p class="card-meta">absolvent arhitectură, UAUIM</p>
+          </div>
+        </article>
+        <article class="card card--interactive js-reveal-item" data-member="stefania">
+          <div class="card-photo">
+            <img src="team-stefania.jpg" alt="Portret Aniela-Ștefania Ene" width="800" height="1199" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Costume</div>
+            <div class="card-name">Aniela-Ștefania Ene</div>
+            <p class="card-meta">licență anul II, modă - design vestimentar, UNArte</p>
+            <div class="card-action">
+              <button class="card-story-btn" type="button" data-member-open="stefania">
+                <span>Despre spectacol</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
             </div>
-          </article>
-
-          <article class="voice-card js-reveal-item">
-            <div class="voice-body">
-              <div class="voice-role">Ea &middot; Distribuție</div>
-              <h4 class="voice-name">Cezara (Arazec) Gotcu</h4>
-              <p>
-                Mereu mi-am dorit să creez emoție. În teatru îmi pun sufletul pe tavă, caut mereu să fiu în acțiune, să construiesc, să descopăr, să am ceva de făcut. Unii ar spune că mă refugiez în muncă și proiecte, dar acesta este modul meu de a funcționa, de a mă exprima și, poate, de a mă simți cel mai viu.
-              </p>
-              <p>
-                „Elevator” este un început pentru mine. Un proiect provocator, care m-a făcut să mă redescopăr pe mine, cea din adolescență. Un spațiu închis în care, paradoxal, se construiește o întreagă lume.
-              </p>
+          </div>
+        </article>
+        <article class="card js-reveal-item">
+          <div class="card-photo">
+            <img src="team-milena.jpg" alt="Portret Milena Muranyi" width="800" height="711" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Lighting design</div>
+            <div class="card-name">Milena Muranyi</div>
+            <p class="card-meta">absolventă master design lumină și sunet, UNATC</p>
+          </div>
+        </article>
+        <article class="card js-reveal-item">
+          <div class="card-photo">
+            <img src="team-florin.jpg?v=2" alt="Portret Florin Imbrișcă" width="800" height="1261" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Sound design</div>
+            <div class="card-name">Florin Imbrișcă</div>
+            <p class="card-meta">master anul II, master design lumină și sunet, UNATC</p>
+          </div>
+        </article>
+        <article class="card js-reveal-item">
+          <div class="card-photo">
+            <img src="team-laurentiu.jpg" alt="Portret Laurențiu Manolescu" width="800" height="821" style="object-position: 35% 30%;" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Fotograf</div>
+            <div class="card-name">Laurențiu Manolescu</div>
+            <p class="card-meta">absolvent imagine film, UNATC</p>
+          </div>
+        </article>
+        <article class="card card--interactive js-reveal-item" data-member="ionut">
+          <div class="card-photo">
+            <img src="team-ionut.jpg" alt="Portret Ionuț Ionescu" width="800" height="1187" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Asistență de regie</div>
+            <div class="card-name">Ionuț Ionescu</div>
+            <p class="card-meta">licență anul II teatrologie, UNATC</p>
+            <div class="card-action">
+              <button class="card-story-btn" type="button" data-member-open="ionut">
+                <span>Despre spectacol</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
             </div>
-          </article>
-
-          <article class="voice-card voice-card--with-photo js-reveal-item">
-            <div class="voice-photo">
-              <img
-                src="team-ionut.jpg"
-                alt="Portret Ionuț Ionescu"
-                width="800"
-                height="1187"
-                loading="lazy"
-              />
-            </div>
-            <div class="voice-body">
-              <div class="voice-role">Asistență de regie</div>
-              <h4 class="voice-name">Ionuț Ionescu</h4>
-              <p>
-                Simt Elevator ca fiind personal, propriu, intim. Vorbește despre tinerețea mea, despre incertitudinea și confuzia pe care o simțeam în acea perioadă. Etapa de cercetare pentru acest spectacol m-a făcut să rememorez și să analizez aspecte ale vieții mele la care nu m-am gândit de multă vreme.
-              </p>
-              <p>
-                Nu pot fi decât recunoscător echipei conduse de Denis pentru invitația de a lucra la acest proiect. Sunt tineri adulți cu minți deschise și pline de curiozitate - pentru ei totul e posibil, aici și acum. Este reconfortant că un text contemporan mie poate vorbi azi cu vocea lor, cu gândirea lor, despre problemele lor. Mă bucură să observ că distanța dintre mine și generația lor nu e chiar așa mare – suntem la fel de tineri.
-              </p>
-            </div>
-          </article>
-
-          <article class="voice-card voice-card--with-photo js-reveal-item">
-            <div class="voice-photo">
-              <img
-                src="team-stefania.jpg"
-                alt="Portret Aniela-Ștefania Ene"
-                width="800"
-                height="1199"
-                loading="lazy"
-              />
-            </div>
-            <div class="voice-body">
-              <div class="voice-role">Costume</div>
-              <h4 class="voice-name">Aniela-Ștefania Ene</h4>
-              <p>
-                Sunt studentă în anul al II-lea la Design Vestimentar, în cadrul UNArte București, iar apropierea mea de lumea modei a pornit din atracția de a face ceva diferit și din dorința de a sparge anumite stereotipuri ale acestei lumi. Sunt pasionată de avangardă și de tot ceea ce înseamnă experiment și ieșirea din tipare. Mă atrage în special ideea de expansiune a corpului și a sufletului prin intermediul hainelor, felul în care pot transmite lucruri pe care uneori nu le putem exprima în cuvinte. În proiectele mele pentru facultate am încercat de multe ori să scot la iveală amintiri și experiențe personale, atât bune, cât și mai puțin bune, pe care le-am transformat în costume.
-              </p>
-              <p>
-                Rezonez cu piesa „Elevator” mai ales prin partea ei tragică și prin melancolia pe care o transmite. M-a inspirat ideea felului în care două suflete sau două minți se pot extinde într-un spațiu atât de îngust, în ciuda faptului că trupurile lor sunt captive acolo. Mă atrage contrastul dintre apropierea lor emoțională și degradarea treptată a corpurilor, dar și felul în care toate experiențele și emoțiile trăite în acel spațiu ajung să îi schimbe. Cred că această latură a piesei se leagă foarte mult de felul în care îmi place mie să lucrez cu hainele și să transmit prin ele povești și stări personale.
-              </p>
-            </div>
-          </article>
-        </div>
+          </div>
+        </article>
+        <article class="card js-reveal-item">
+          <div class="card-photo">
+            <img src="team-nicoleta.jpg?v=2" alt="Portret Nicoleta Ciaușu" width="460" height="460" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <div class="card-role">Web design</div>
+            <div class="card-name">Nicoleta Ciaușu</div>
+            <p class="card-meta">site-ul spectacolului</p>
+          </div>
+        </article>
       </div>
 
       <div class="inline-cta-bar js-reveal-group">
@@ -2238,6 +2426,26 @@
     </button>
   </footer>
 
+  <!-- ====== MEMBER STORY MODAL ====== -->
+  <div class="member-modal" id="memberModal" aria-hidden="true">
+    <div class="member-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="memberModalName" data-lenis-prevent>
+      <button class="member-modal-close" id="memberModalClose" type="button" aria-label="Închide">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="member-modal-grid">
+        <div class="member-modal-photo">
+          <img id="memberModalImg" src="" alt="" />
+        </div>
+        <div class="member-modal-body">
+          <div class="member-modal-role" id="memberModalRole"></div>
+          <h3 class="member-modal-name" id="memberModalName"></h3>
+          <div class="member-modal-meta" id="memberModalMeta"></div>
+          <div class="member-modal-story" id="memberModalStory"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ====== GSAP + ScrollTrigger + Lenis (ported from codrops/atelier-north) ====== -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
@@ -2336,6 +2544,7 @@
     // 3. Motion Choreography ported from codrops/atelier-north
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+    let activeLenis = null;
 
     if (hasGSAP && !prefersReducedMotion) {
       gsap.registerPlugin(ScrollTrigger);
@@ -2347,6 +2556,7 @@
           duration: 1.15,
           easing: (t) => 1 - Math.pow(1 - t, 3),
         });
+        activeLenis = lenis;
         lenis.stop();
         lenis.on('scroll', () => {
           ScrollTrigger.update();
@@ -2756,6 +2966,127 @@
         });
       });
     }
+
+    // 4. Team & Cast Story Modal
+    (function initMemberModal() {
+      const MEMBER_STORIES = {
+        dragos: {
+          role: 'El · Distribuție',
+          name: 'Dragoș-Andrei Tunaru',
+          meta: 'licență anul II actorie, UNATC · clasa prof. univ. dr. Mircea Gheorghiu',
+          photo: 'team-dragos.jpg',
+          paragraphs: [
+            'Teatrul m-a ajutat din multe puncte de vedere și în formarea mea ca și om. Simțeam de multe ori că sunt cu capul în nori și nu mă puteam concentra la ce aveam de făcut. Tot acest proces și lucru cu mine, m-a adus cu picioarele pe pământ și am realizat că sunt mult mai capabil și că mă pot descurca singur în momentele grele.',
+            '„Elevator” a fost a doua mea regie dar și cea mai importantă care m-a trecut prin toate stările posibile. Nu mi-am imaginat că într-o situație de genul se pot întâmpla acțiuni care te determină să uiți de tot ceea ce știi tu despre tine și limitările tale. Ai grijă când intri într-un lift de acum încolo:)',
+          ],
+        },
+        cezara: {
+          role: 'Ea · Distribuție',
+          name: 'Cezara (Arazec) Gotcu',
+          meta: 'licență anul II păpuși-marionete, UNATC · clasa lect. univ. dr. Dana Voicu',
+          photo: 'team-cezara.jpg',
+          paragraphs: [
+            'Mereu mi-am dorit să creez emoție. În teatru îmi pun sufletul pe tavă, caut mereu să fiu în acțiune, să construiesc, să descopăr, să am ceva de făcut. Unii ar spune că mă refugiez în muncă și proiecte, dar acesta este modul meu de a funcționa, de a mă exprima și, poate, de a mă simți cel mai viu.',
+            '„Elevator” este un început pentru mine. Un proiect provocator, care m-a făcut să mă redescopăr pe mine, cea din adolescență. Un spațiu închis în care, paradoxal, se construiește o întreagă lume.',
+          ],
+        },
+        denis: {
+          role: 'Regie',
+          name: 'Denis-Gabriel Duma',
+          meta: 'licență anul IV regie de teatru, UNATC · clasa conf. univ. dr. Radu Apostol, lect. univ. dr. Răsvana Cernat, lect. univ. dr. Diana Păcurar',
+          photo: 'team-denis.jpg',
+          paragraphs: [
+            'De când mă știu, reușesc să transform un subiect simplu în ceva deranjant de sincer.',
+            'Uneori sunt rău cu mine și le dau dreptate cârcotașilor care comentează de pe margine, distrași de la propria aventură prin viață. Alteori cred că speranța e un fel de credință sau ceva.',
+            'Cu toate astea, merg mai departe, abordând teme la fel de haotice ca realitatea în care se întâmplă să trăiesc.',
+            '„Elevator” m-a stârnit pentru că face abstracție de luxul distanțării emoționale. Spațiul închis este ca o luptă unde s-au ars corăbiile și acum n-ai decât să lupți cu propriul haos. Când ești singur, nu-ți prea pasă, dar când prezența celuilalt te apasă încontinuu, oare mai poți supraviețui sub o formă haotică?',
+          ],
+        },
+        stefania: {
+          role: 'Costume',
+          name: 'Aniela-Ștefania Ene',
+          meta: 'licență anul II, modă - design vestimentar, UNArte',
+          photo: 'team-stefania.jpg',
+          paragraphs: [
+            'Sunt studentă în anul al II-lea la Design Vestimentar, în cadrul UNArte București, iar apropierea mea de lumea modei a pornit din atracția de a face ceva diferit și din dorința de a sparge anumite stereotipuri ale acestei lumi. Sunt pasionată de avangardă și de tot ceea ce înseamnă experiment și ieșirea din tipare. Mă atrage în special ideea de expansiune a corpului și a sufletului prin intermediul hainelor, felul în care pot transmite lucruri pe care uneori nu le putem exprima în cuvinte. În proiectele mele pentru facultate am încercat de multe ori să scot la iveală amintiri și experiențe personale, atât bune, cât și mai puțin bune, pe care le-am transformat în costume.',
+            'Rezonez cu piesa „Elevator” mai ales prin partea ei tragică și prin melancolia pe care o transmite. M-a inspirat ideea felului în care două suflete sau două minți se pot extinde într-un spațiu atât de îngust, în ciuda faptului că trupurile lor sunt captive acolo. Mă atrage contrastul dintre apropierea lor emoțională și degradarea treptată a corpurilor, dar și felul în care toate experiențele și emoțiile trăite în acel spațiu ajung să îi schimbe. Cred că această latură a piesei se leagă foarte mult de felul în care îmi place mie să lucrez cu hainele și să transmit prin ele povești și stări personale.',
+          ],
+        },
+        ionut: {
+          role: 'Asistență de regie',
+          name: 'Ionuț Ionescu',
+          meta: 'licență anul II teatrologie, UNATC',
+          photo: 'team-ionut.jpg',
+          paragraphs: [
+            'Simt Elevator ca fiind personal, propriu, intim. Vorbește despre tinerețea mea, despre incertitudinea și confuzia pe care o simțeam în acea perioadă. Etapa de cercetare pentru acest spectacol m-a făcut să rememorez și să analizez aspecte ale vieții mele la care nu m-am gândit de multă vreme.',
+            'Nu pot fi decât recunoscător echipei conduse de Denis pentru invitația de a lucra la acest proiect. Sunt tineri adulți cu minți deschise și pline de curiozitate - pentru ei totul e posibil, aici și acum. Este reconfortant că un text contemporan mie poate vorbi azi cu vocea lor, cu gândirea lor, despre problemele lor. Mă bucură să observ că distanța dintre mine și generația lor nu e chiar așa mare – suntem la fel de tineri.',
+          ],
+        },
+      };
+
+      const modal = document.getElementById('memberModal');
+      const modalClose = document.getElementById('memberModalClose');
+      const modalImg = document.getElementById('memberModalImg');
+      const modalRole = document.getElementById('memberModalRole');
+      const modalName = document.getElementById('memberModalName');
+      const modalMeta = document.getElementById('memberModalMeta');
+      const modalStory = document.getElementById('memberModalStory');
+      let lastFocused = null;
+
+      if (!modal) return;
+
+      const openMemberModal = (key) => {
+        const data = MEMBER_STORIES[key];
+        if (!data) return;
+        lastFocused = document.activeElement;
+        modalImg.src = data.photo;
+        modalImg.alt = `Portret ${data.name}`;
+        modalRole.textContent = data.role;
+        modalName.textContent = data.name;
+        modalMeta.textContent = data.meta;
+        modalStory.textContent = '';
+        data.paragraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          modalStory.appendChild(p);
+        });
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        activeLenis?.stop();
+        modalClose?.focus();
+      };
+
+      const closeMemberModal = () => {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        activeLenis?.start();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      };
+
+      document.querySelectorAll('.card--interactive[data-member]').forEach((card) => {
+        card.addEventListener('click', () => {
+          openMemberModal(card.getAttribute('data-member'));
+        });
+      });
+
+      document.querySelectorAll('[data-member-open]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openMemberModal(btn.getAttribute('data-member-open'));
+        });
+      });
+
+      modalClose?.addEventListener('click', closeMemberModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeMemberModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeMemberModal();
+      });
+    })();
   </script>
 </body>
 </html>
