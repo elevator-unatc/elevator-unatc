@@ -880,18 +880,7 @@
     }
 
     .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
       margin-bottom: 40px;
-    }
-
-    .section-index {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent-soft);
-      min-width: 24px;
     }
 
     /* BRUTALIST FONT (Anton) for all chapter headers */
@@ -1087,42 +1076,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 84px 24px 36px;
-    }
-
-    .members-intro {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(560px, calc(100% - 40px));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .members-intro--top {
-      top: 84px;
-    }
-
-    .members-intro--bottom {
-      bottom: 32px;
-    }
-
-    .members-intro-tag {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-    }
-
-    .members-intro-copy {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--text-secondary);
+      padding: 56px 24px 0;
     }
 
     .members-title {
@@ -1251,12 +1205,6 @@
       }
       .members-lists > .card {
         max-width: 300px;
-      }
-      .members-intro--top {
-        top: 76px;
-      }
-      .members-intro--bottom {
-        bottom: 24px;
       }
     }
 
@@ -2099,7 +2047,6 @@
     <!-- ====== 1. SINOPSIS & DE-PIXELATING DARKROOM PLATE ====== -->
     <section id="sinopsis" class="section" data-floor-code="Etaj 1" data-floor-label="Sinopsis">
       <div class="section-head">
-        <span class="section-index">1</span>
         <h2 class="section-title">
           <span class="title-scrub js-title-scrub">
             <span class="title-scrub-outline" aria-hidden="true">Sinopsis</span>
@@ -2140,7 +2087,6 @@
     <!-- ====== 2. DISTRIBUȚIA ====== -->
     <section id="distributia" class="section" data-floor-code="Etaj 2" data-floor-label="Distribuția">
       <div class="section-head">
-        <span class="section-index">2</span>
         <h2 class="section-title">
           <span class="title-chars js-title-chars">Distribuția</span>
         </h2>
@@ -2149,7 +2095,7 @@
       <div class="cast-grid js-reveal-group">
         <article class="card card-cast card--interactive js-reveal-item" data-member="dragos">
           <div class="card-photo">
-            <img src="team-dragos.jpg" alt="Portret Dragoș-Andrei Tunaru" width="800" height="1200" loading="lazy" />
+            <img src="team-dragos.jpg?v=2" alt="Portret Dragoș-Andrei Tunaru" width="760" height="1140" loading="lazy" />
           </div>
           <div class="card-content">
             <div class="card-role">El</div>
@@ -2190,19 +2136,9 @@
 
       <div class="members-stage">
         <div class="members-sticky">
-          <div class="members-intro members-intro--top">
-            <span class="members-intro-tag">[03 &middot; Echipa de creație]</span>
-            <p class="members-intro-copy">Oamenii din spatele spectacolului Elevator &mdash; UNATC 2026.</p>
-          </div>
-
           <h2 class="members-title">
             <span class="title-chars js-title-chars">Echipa</span>
           </h2>
-
-          <div class="members-intro members-intro--bottom">
-            <span class="members-intro-tag">[&darr;]</span>
-            <p class="members-intro-copy">Apasă pe cardurile marcate pentru gândurile despre spectacol.</p>
-          </div>
         </div>
 
         <div class="members-lists">
@@ -2344,7 +2280,6 @@
     <!-- ====== 4. CUVÂNTUL REGIZORULUI ====== -->
     <section id="regizor" class="section no-top-border" data-floor-code="Etaj 4" data-floor-label="Cuvântul regizorului">
       <div class="section-head">
-        <span class="section-index">4</span>
         <h2 class="section-title">
           <span class="title-scrub js-title-scrub">
             <span class="title-scrub-outline" aria-hidden="true">Cuvântul regizorului</span>
@@ -2376,7 +2311,6 @@
     <!-- ====== 5. GABRIEL PINTILEI & AUTORUL DESPRE PIESĂ ====== -->
     <section id="autor" class="section" data-floor-code="Etaj 5" data-floor-label="Gabriel Pintilei">
       <div class="section-head">
-        <span class="section-index">5</span>
         <h2 class="section-title">
           <span class="title-chars js-title-chars">Gabriel Pintilei</span>
         </h2>
@@ -2406,7 +2340,6 @@
     <!-- ====== 6. CONTEXT ȘI ISTORIE ====== -->
     <section id="context" class="section no-top-border" data-floor-code="Etaj 6" data-floor-label="Context și istorie">
       <div class="section-head">
-        <span class="section-index">6</span>
         <h2 class="section-title">
           <span class="title-scrub js-title-scrub">
             <span class="title-scrub-outline" aria-hidden="true">Context și istorie</span>
@@ -2549,7 +2482,6 @@
     <!-- ====== 7. GALERIE FOTO ====== -->
     <section id="galerie" class="section" data-floor-code="Etaj 7" data-floor-label="Galerie foto">
       <div class="section-head">
-        <span class="section-index">7</span>
         <h2 class="section-title">
           <span class="title-slot js-title-slot">
             <span class="title-slot-a">Galerie foto</span>
@@ -2570,7 +2502,6 @@
     <!-- ====== 8. PARTENERI MEDIA & SOCIAL MEDIA ====== -->
     <section id="parteneri" class="section" data-floor-code="Etaj 8" data-floor-label="Parteneri">
       <div class="section-head">
-        <span class="section-index">8</span>
         <h2 class="section-title">
           <span class="title-chars js-title-chars">Parteneri și canale</span>
         </h2>
@@ -2623,7 +2554,6 @@
     <!-- ====== SUBSOL. REZERVARE LOC ====== -->
     <section id="rezervare" class="section" data-floor-code="Subsol" data-floor-label="Rezervare loc">
       <div class="section-head">
-        <span class="section-index">B1</span>
         <h2 class="section-title">
           <span class="title-slot js-title-slot">
             <span class="title-slot-a">Rezervare loc</span>
@@ -3208,7 +3138,7 @@
           role: 'El · Distribuție',
           name: 'Dragoș-Andrei Tunaru',
           meta: 'licență anul II actorie, UNATC · clasa prof. univ. dr. Mircea Gheorghiu',
-          photo: 'team-dragos.jpg',
+          photo: 'team-dragos.jpg?v=2',
           paragraphs: [
             'Teatrul m-a ajutat din multe puncte de vedere și în formarea mea ca și om. Simțeam de multe ori că sunt cu capul în nori și nu mă puteam concentra la ce aveam de făcut. Tot acest proces și lucru cu mine, m-a adus cu picioarele pe pământ și am realizat că sunt mult mai capabil și că mă pot descurca singur în momentele grele.',
             '„Elevator” a fost a doua mea regie dar și cea mai importantă care m-a trecut prin toate stările posibile. Nu mi-am imaginat că într-o situație de genul se pot întâmpla acțiuni care te determină să uiți de tot ceea ce știi tu despre tine și limitările tale. Ai grijă când intri într-un lift de acum încolo:)',
