@@ -167,7 +167,7 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body.is-loading {
@@ -224,6 +224,19 @@
     button:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+
+    /* Fluid Pixel Cursor overlay (below header/modal, above content) */
+    #fluidCursor {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 90;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.52;
+      image-rendering: pixelated;
     }
 
     /* =========================================================
@@ -1042,41 +1055,229 @@
       gap: 20px;
     }
 
-    .team-grid {
+    /* =========================================================
+       03. ECHIPA DE CREAȚIE — ATELIER-NORTH STICKY PARALLAX STAGE
+       ========================================================= */
+    .members-showcase {
+      position: relative;
+      scroll-margin-top: 56px;
+    }
+
+    .members-showcase .pixel-band {
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .members-stage {
+      position: relative;
+      background-color: var(--bg-abyss);
+      overflow-x: clip;
+    }
+
+    .members-sticky {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 84px 24px 36px;
+    }
+
+    .members-intro {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 40px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .members-intro--top {
+      top: 84px;
+    }
+
+    .members-intro--bottom {
+      bottom: 32px;
+    }
+
+    .members-intro-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .members-intro-copy {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .members-title {
+      font-family: var(--font-brutalist);
+      font-size: clamp(4.6rem, 14vw, 14.5rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--text-primary);
+      text-shadow:
+        -2px 0 0 rgba(124, 192, 179, 0.18),
+        2px 0 0 rgba(70, 130, 120, 0.28);
+      user-select: none;
+    }
+
+    .members-lists {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: -10vh auto 0;
+      padding: 0 32px 22vh;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+      row-gap: 72px;
+      list-style: none;
     }
 
-    @media (min-width: 901px) {
-      .team-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-      }
-      .team-grid > .card {
-        grid-column: span 2;
-      }
-      /* Center a 2-card bottom row (e.g. 8 members) */
-      .team-grid > .card:nth-child(3n + 1):nth-last-child(2) {
-        grid-column: 2 / span 2;
-      }
-      .team-grid > .card:nth-child(3n + 2):last-child {
-        grid-column: 4 / span 2;
-      }
-      /* Center a 1-card bottom row if count changes later */
-      .team-grid > .card:nth-child(3n + 1):last-child {
-        grid-column: 3 / span 2;
-      }
+    .members-lists > .card {
+      width: 100%;
+      max-width: 330px;
+      margin: 0 auto;
+      background-color: rgba(18, 25, 23, 0.96);
+      border-color: var(--hairline-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
     }
 
-    @media (max-width: 900px) {
-      .team-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .members-lists > .card--interactive {
+      border-color: rgba(124, 192, 179, 0.34);
+    }
+
+    .members-lists > .card--interactive:hover {
+      border-color: rgba(124, 192, 179, 0.62);
+    }
+
+    /* Mobile/tablet staggered alternating left & right floating columns */
+    .members-lists > .card:nth-child(odd) {
+      grid-column: 1 / 11;
+    }
+
+    .members-lists > .card:nth-child(even) {
+      grid-column: 3 / 13;
+    }
+
+    /* Desktop 12-column asymmetric atelier-north scatter */
+    @media (min-width: 960px) {
+      .members-lists {
+        row-gap: 150px;
+        padding: 0 40px 26vh;
+      }
+
+      .members-lists > .card {
+        max-width: 350px;
+        margin: 0;
+      }
+
+      .members-lists > .card:nth-child(1) {
+        grid-column: 1 / 5;
+        grid-row: 1;
+        justify-self: start;
+      }
+
+      .members-lists > .card:nth-child(2) {
+        grid-column: 9 / 13;
+        grid-row: 1;
+        justify-self: end;
+        margin-top: 210px;
+      }
+
+      .members-lists > .card:nth-child(3) {
+        grid-column: 3 / 7;
+        grid-row: 2;
+        justify-self: start;
+      }
+
+      .members-lists > .card:nth-child(4) {
+        grid-column: 8 / 12;
+        grid-row: 2;
+        justify-self: end;
+        margin-top: 210px;
+      }
+
+      .members-lists > .card:nth-child(5) {
+        grid-column: 1 / 5;
+        grid-row: 3;
+        justify-self: start;
+      }
+
+      .members-lists > .card:nth-child(6) {
+        grid-column: 9 / 13;
+        grid-row: 3;
+        justify-self: end;
+        margin-top: 210px;
+      }
+
+      .members-lists > .card:nth-child(7) {
+        grid-column: 3 / 7;
+        grid-row: 4;
+        justify-self: start;
+      }
+
+      .members-lists > .card:nth-child(8) {
+        grid-column: 8 / 12;
+        grid-row: 4;
+        justify-self: end;
+        margin-top: 210px;
       }
     }
 
     @media (max-width: 640px) {
-      .cast-grid,
-      .team-grid {
+      .members-lists {
+        padding: 0 20px 16vh;
+        row-gap: 56px;
+      }
+      .members-lists > .card {
+        max-width: 300px;
+      }
+      .members-intro--top {
+        top: 76px;
+      }
+      .members-intro--bottom {
+        bottom: 24px;
+      }
+    }
+
+    .members-cta-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 32px 0;
+    }
+
+    .members-cta-wrap .inline-cta-bar {
+      margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+      .members-cta-wrap {
+        padding: 32px 20px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cast-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1205,8 +1406,12 @@
     }
 
     .card-action {
+      margin-top: 16px;
+    }
+
+    .cast-grid .card-action {
       margin-top: auto;
-      padding-top: 18px;
+      padding-top: 16px;
     }
 
     .card-story-btn {
@@ -1754,6 +1959,17 @@
       color: var(--text-muted);
     }
 
+    footer a {
+      color: var(--accent-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    footer a:hover {
+      color: var(--text-primary);
+    }
+
     .back-top-btn {
       display: inline-flex;
       align-items: center;
@@ -1968,144 +2184,162 @@
       </div>
     </section>
 
-    <!-- ====== 3. ECHIPA DE CREAȚIE ====== -->
-    <section id="echipa" class="section" data-floor-code="Etaj 3" data-floor-label="Echipa de creație">
-      <div class="section-head">
-        <span class="section-index">3</span>
-        <h2 class="section-title">
-          <span class="title-slot js-title-slot">
-            <span class="title-slot-a">Echipa de creație</span>
-            <span class="title-slot-b" aria-hidden="true">Echipa de creație</span>
-          </span>
-        </h2>
-      </div>
+    <!-- ====== 3. ECHIPA DE CREAȚIE (ATELIER-NORTH STICKY SHOWCASE) ====== -->
+    <section id="echipa" class="members-showcase" data-floor-code="Etaj 3" data-floor-label="Echipa de creație">
+      <div class="pixel-band js-pixel-band" data-from="#0c1110" data-to="#070a09" data-accent="#468278" aria-hidden="true"></div>
 
-      <div class="team-grid js-reveal-group">
-        <article class="card card--interactive js-reveal-item" data-member="denis">
-          <div class="card-photo">
-            <img src="team-denis.jpg" alt="Portret Denis-Gabriel Duma" width="682" height="1024" loading="lazy" />
+      <div class="members-stage">
+        <div class="members-sticky">
+          <div class="members-intro members-intro--top">
+            <span class="members-intro-tag">[03 &middot; Echipa de creație]</span>
+            <p class="members-intro-copy">Oamenii din spatele spectacolului Elevator &mdash; UNATC 2026.</p>
           </div>
-          <div class="card-content">
-            <div class="card-role">Regie</div>
-            <div class="card-name">Denis-Gabriel Duma</div>
-            <p class="card-meta">licență anul IV regie de teatru, UNATC</p>
-            <p class="card-submeta">
-              clasa conf. univ. dr. Radu Apostol,<br />
-              lect. univ. dr. Răsvana Cernat,<br />
-              lect. univ. dr. Diana Păcurar
-            </p>
-            <div class="card-action">
-              <button class="card-story-btn" type="button" data-member-open="denis">
-                <span>Despre spectacol</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-        <article class="card js-reveal-item">
-          <div class="card-photo">
-            <img src="team-tudor.jpg?v=2" alt="Portret Tudor Iordăchescu" width="604" height="862" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Scenografie</div>
-            <div class="card-name">Tudor Iordăchescu</div>
-            <p class="card-meta">absolvent arhitectură, UAUIM</p>
-          </div>
-        </article>
-        <article class="card card--interactive js-reveal-item" data-member="stefania">
-          <div class="card-photo">
-            <img src="team-stefania.jpg" alt="Portret Aniela-Ștefania Ene" width="800" height="1199" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Costume</div>
-            <div class="card-name">Aniela-Ștefania Ene</div>
-            <p class="card-meta">licență anul II, modă - design vestimentar, UNArte</p>
-            <div class="card-action">
-              <button class="card-story-btn" type="button" data-member-open="stefania">
-                <span>Despre spectacol</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-        <article class="card js-reveal-item">
-          <div class="card-photo">
-            <img src="team-milena.jpg" alt="Portret Milena Muranyi" width="800" height="711" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Lighting design</div>
-            <div class="card-name">Milena Muranyi</div>
-            <p class="card-meta">absolventă master design lumină și sunet, UNATC</p>
-          </div>
-        </article>
-        <article class="card js-reveal-item">
-          <div class="card-photo">
-            <img src="team-florin.jpg?v=2" alt="Portret Florin Imbrișcă" width="800" height="1261" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Sound design</div>
-            <div class="card-name">Florin Imbrișcă</div>
-            <p class="card-meta">master anul II, master design lumină și sunet, UNATC</p>
-          </div>
-        </article>
-        <article class="card js-reveal-item">
-          <div class="card-photo">
-            <img src="team-laurentiu.jpg" alt="Portret Laurențiu Manolescu" width="800" height="821" style="object-position: 35% 30%;" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Fotograf</div>
-            <div class="card-name">Laurențiu Manolescu</div>
-            <p class="card-meta">absolvent imagine film, UNATC</p>
-          </div>
-        </article>
-        <article class="card card--interactive js-reveal-item" data-member="ionut">
-          <div class="card-photo">
-            <img src="team-ionut.jpg" alt="Portret Ionuț Ionescu" width="800" height="1187" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Asistență de regie</div>
-            <div class="card-name">Ionuț Ionescu</div>
-            <p class="card-meta">licență anul II teatrologie, UNATC</p>
-            <div class="card-action">
-              <button class="card-story-btn" type="button" data-member-open="ionut">
-                <span>Despre spectacol</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-        <article class="card js-reveal-item">
-          <div class="card-photo">
-            <img src="team-nicoleta.jpg?v=2" alt="Portret Nicoleta Ciaușu" width="460" height="460" loading="lazy" />
-          </div>
-          <div class="card-content">
-            <div class="card-role">Web design</div>
-            <div class="card-name">Nicoleta Ciaușu</div>
-            <p class="card-meta">site-ul spectacolului</p>
-          </div>
-        </article>
-      </div>
 
-      <div class="inline-cta-bar js-reveal-group">
-        <div class="js-reveal-item">
-          <div class="inline-cta-kicker">21 decembrie 2026, 19:00 &middot; Sala Sava, UNATC</div>
-          <p class="inline-cta-text">Vrei să vii la premieră? Rezervă-ți locul direct în formular.</p>
+          <h2 class="members-title">
+            <span class="title-chars js-title-chars">Echipa</span>
+          </h2>
+
+          <div class="members-intro members-intro--bottom">
+            <span class="members-intro-tag">[&darr;]</span>
+            <p class="members-intro-copy">Apasă pe cardurile marcate pentru gândurile despre spectacol.</p>
+          </div>
         </div>
-        <a class="btn-primary js-smooth-scroll js-reveal-item" href="#rezervare">
-          <span class="roll-wrap">
-            <span class="roll-default">Rezervă-ți locul</span>
-            <span class="roll-clone" aria-hidden="true">Rezervă-ți locul</span>
-          </span>
-          <span class="arrow-wrap arrow-down" aria-hidden="true">
-            <svg class="arrow-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-            <svg class="arrow-clone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-          </span>
-        </a>
+
+        <div class="members-lists">
+          <article class="card card--interactive" data-member="denis">
+            <div class="card-photo">
+              <img src="team-denis.jpg" alt="Portret Denis-Gabriel Duma" width="682" height="1024" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Regie</div>
+              <div class="card-name">Denis-Gabriel Duma</div>
+              <p class="card-meta">licență anul IV regie de teatru, UNATC</p>
+              <p class="card-submeta">
+                clasa conf. univ. dr. Radu Apostol,<br />
+                lect. univ. dr. Răsvana Cernat,<br />
+                lect. univ. dr. Diana Păcurar
+              </p>
+              <div class="card-action">
+                <button class="card-story-btn" type="button" data-member-open="denis">
+                  <span>Despre spectacol</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo">
+              <img src="team-tudor.jpg?v=2" alt="Portret Tudor Iordăchescu" width="604" height="862" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Scenografie</div>
+              <div class="card-name">Tudor Iordăchescu</div>
+              <p class="card-meta">absolvent arhitectură, UAUIM</p>
+            </div>
+          </article>
+
+          <article class="card card--interactive" data-member="stefania">
+            <div class="card-photo">
+              <img src="team-stefania.jpg" alt="Portret Aniela-Ștefania Ene" width="800" height="1199" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Costume</div>
+              <div class="card-name">Aniela-Ștefania Ene</div>
+              <p class="card-meta">licență anul II, modă - design vestimentar, UNArte</p>
+              <div class="card-action">
+                <button class="card-story-btn" type="button" data-member-open="stefania">
+                  <span>Despre spectacol</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo">
+              <img src="team-milena.jpg" alt="Portret Milena Muranyi" width="800" height="711" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Lighting design</div>
+              <div class="card-name">Milena Muranyi</div>
+              <p class="card-meta">absolventă master design lumină și sunet, UNATC</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo">
+              <img src="team-florin.jpg?v=2" alt="Portret Florin Imbrișcă" width="800" height="1261" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Sound design</div>
+              <div class="card-name">Florin Imbrișcă</div>
+              <p class="card-meta">master anul II, master design lumină și sunet, UNATC</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo">
+              <img src="team-laurentiu.jpg" alt="Portret Laurențiu Manolescu" width="800" height="821" style="object-position: 35% 30%;" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Fotograf</div>
+              <div class="card-name">Laurențiu Manolescu</div>
+              <p class="card-meta">absolvent imagine film, UNATC</p>
+            </div>
+          </article>
+
+          <article class="card card--interactive" data-member="ionut">
+            <div class="card-photo">
+              <img src="team-ionut.jpg" alt="Portret Ionuț Ionescu" width="800" height="1187" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Asistență de regie</div>
+              <div class="card-name">Ionuț Ionescu</div>
+              <p class="card-meta">licență anul II teatrologie, UNATC</p>
+              <div class="card-action">
+                <button class="card-story-btn" type="button" data-member-open="ionut">
+                  <span>Despre spectacol</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo">
+              <img src="team-nicoleta.jpg?v=2" alt="Portret Nicoleta Ciaușu" width="460" height="460" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-role">Web design</div>
+              <div class="card-name">Nicoleta Ciaușu</div>
+              <p class="card-meta">site-ul spectacolului</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="pixel-band js-pixel-band" data-from="#070a09" data-to="#0c1110" data-accent="#7cc0b3" aria-hidden="true"></div>
+
+      <div class="members-cta-wrap">
+        <div class="inline-cta-bar js-reveal-group">
+          <div class="js-reveal-item">
+            <div class="inline-cta-kicker">21 decembrie 2026, 19:00 &middot; Sala Sava, UNATC</div>
+            <p class="inline-cta-text">Vrei să vii la premieră? Rezervă-ți locul direct în formular.</p>
+          </div>
+          <a class="btn-primary js-smooth-scroll js-reveal-item" href="#rezervare">
+            <span class="roll-wrap">
+              <span class="roll-default">Rezervă-ți locul</span>
+              <span class="roll-clone" aria-hidden="true">Rezervă-ți locul</span>
+            </span>
+            <span class="arrow-wrap arrow-down" aria-hidden="true">
+              <svg class="arrow-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              <svg class="arrow-clone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </span>
+          </a>
+        </div>
       </div>
     </section>
-
-    <!-- ====== PIXEL-GRID SCROLL TRANSITION BAND ====== -->
-    <div class="pixel-band js-pixel-band" data-from="#0c1110" data-to="#121917" data-accent="#468278" aria-hidden="true"></div>
 
     <!-- ====== 4. CUVÂNTUL REGIZORULUI ====== -->
     <section id="regizor" class="section no-top-border" data-floor-code="Etaj 4" data-floor-label="Cuvântul regizorului">
@@ -2419,7 +2653,7 @@
   <div class="pixel-band js-pixel-band" data-from="#0c1110" data-to="#070a09" data-accent="#468278" aria-hidden="true"></div>
 
   <footer>
-    <span>ELEVATOR de Gabriel Pintilei &middot; Examen de licență UNATC &copy; 2026 &middot; Web design: Nicoleta Ciaușu</span>
+    <span>ELEVATOR de Gabriel Pintilei &middot; Examen de licență UNATC &copy; 2026 &middot; Website: Nicoleta Ciaușu (<a href="https://nicoleta.cc" target="_blank" rel="noopener noreferrer">nicoleta.cc</a>)</span>
     <button class="back-top-btn js-back-to-top" type="button">
       Înapoi sus
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
@@ -3086,6 +3320,324 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.classList.contains('is-open')) closeMemberModal();
       });
+    })();
+
+    // 5. Fluid Pixel Cursor Effect (adapted from @nestorrig/Fluid-Pixel-Cursor-Effect)
+    (function initFluidPixelCursor() {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (prefersReducedMotion || !finePointer) return;
+
+      const config = {
+        SIM_RESOLUTION: 96,
+        PIXEL_SIZE: 14,
+        VELOCITY_DISSIPATION: 0.78,
+        DENSITY_DISSIPATION: 0.94,
+        PRESSURE_ITERATIONS: 10,
+        SPLAT_FORCE: 18,
+        SPLAT_RADIUS: 2.0,
+        SPEED_RADIUS_GAIN: 0.04,
+        SPEED_FORCE_GAIN: 1.1,
+        FRICTION: 0.22,
+        COLOR_BASE_INTENSITY: 0.65,
+        COLOR_SPEED_INTENSITY: 0.007,
+        DYE_CLAMP: 1.5,
+      };
+
+      const canvas = document.createElement('canvas');
+      canvas.id = 'fluidCursor';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const dyeCanvas = document.createElement('canvas');
+      const dyeCtx = dyeCanvas.getContext('2d', { alpha: true });
+      const pixelCanvas = document.createElement('canvas');
+      const pixelCtx = pixelCanvas.getContext('2d', { alpha: true });
+      if (!ctx || !dyeCtx || !pixelCtx) return;
+
+      let width = 0;
+      let height = 0;
+      let simW = 0;
+      let simH = 0;
+      let cellCount = 0;
+      let dpr = 1;
+      let viewportW = window.innerWidth;
+      let viewportH = window.innerHeight;
+      let lastTime = 0;
+      let rafId = null;
+
+      let vx = null;
+      let vy = null;
+      let vx0 = null;
+      let vy0 = null;
+      let pressure = null;
+      let pressure0 = null;
+      let divergence = null;
+      let dye = null;
+      let dye0 = null;
+      let dyeImageData = null;
+
+      const pointer = {
+        targetX: 0,
+        targetY: 0,
+        smoothX: 0,
+        smoothY: 0,
+        prevX: 0,
+        prevY: 0,
+        ready: false,
+        lastInputAt: 0,
+      };
+
+      const POINTER_IDLE_MS = 80;
+      const POINTER_SPLAT_SPEED = 0.04;
+      const idx = (x, y) => x + y * simW;
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function createFields() {
+        cellCount = simW * simH;
+        vx = new Float32Array(cellCount);
+        vy = new Float32Array(cellCount);
+        vx0 = new Float32Array(cellCount);
+        vy0 = new Float32Array(cellCount);
+        pressure = new Float32Array(cellCount);
+        pressure0 = new Float32Array(cellCount);
+        divergence = new Float32Array(cellCount);
+        dye = new Float32Array(cellCount);
+        dye0 = new Float32Array(cellCount);
+        dyeCanvas.width = simW;
+        dyeCanvas.height = simH;
+        dyeImageData = dyeCtx.createImageData(simW, simH);
+      }
+
+      function resize() {
+        viewportW = window.innerWidth;
+        viewportH = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(viewportW * dpr));
+        height = Math.max(1, Math.floor(viewportH * dpr));
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const aspect = width / height;
+        simH = Math.max(48, Math.floor(config.SIM_RESOLUTION));
+        simW = Math.max(48, Math.floor(simH * aspect));
+
+        const pixelStep = Math.max(1, Math.floor(config.PIXEL_SIZE * dpr));
+        pixelCanvas.width = Math.max(1, Math.floor(width / pixelStep));
+        pixelCanvas.height = Math.max(1, Math.floor(height / pixelStep));
+
+        createFields();
+      }
+
+      function sample(field, x, y) {
+        const cx = clamp(x, 0, simW - 1);
+        const cy = clamp(y, 0, simH - 1);
+        return field[idx(cx, cy)];
+      }
+
+      function bilerp(field, x, y) {
+        const x0 = Math.floor(x);
+        const y0 = Math.floor(y);
+        const x1 = x0 + 1;
+        const y1 = y0 + 1;
+        const tx = x - x0;
+        const ty = y - y0;
+        const a = sample(field, x0, y0);
+        const b = sample(field, x1, y0);
+        const c = sample(field, x0, y1);
+        const d = sample(field, x1, y1);
+        return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+      }
+
+      function addSplat(normX, normY, forceX, forceY, radiusCells, amount) {
+        const cx = Math.floor(normX * (simW - 1));
+        const cy = Math.floor(normY * (simH - 1));
+        const rad = Math.max(1.2, radiusCells);
+        const invRadSq = 1 / (rad * rad);
+        const minX = clamp(Math.floor(cx - rad * 2), 0, simW - 1);
+        const maxX = clamp(Math.floor(cx + rad * 2), 0, simW - 1);
+        const minY = clamp(Math.floor(cy - rad * 2), 0, simH - 1);
+        const maxY = clamp(Math.floor(cy + rad * 2), 0, simH - 1);
+
+        for (let y = minY; y <= maxY; y++) {
+          const dy = y - cy;
+          const dySq = dy * dy;
+          for (let x = minX; x <= maxX; x++) {
+            const dx = x - cx;
+            const falloff = Math.exp(-(dx * dx + dySq) * invRadSq);
+            const i = idx(x, y);
+            vx[i] += forceX * falloff;
+            vy[i] += forceY * falloff;
+            dye[i] += amount * falloff;
+          }
+        }
+      }
+
+      function advectVelocity(dt) {
+        const dt0x = dt * (simW - 2);
+        const dt0y = dt * (simH - 2);
+        for (let y = 0; y < simH; y++) {
+          for (let x = 0; x < simW; x++) {
+            const i = idx(x, y);
+            const bx = x - vx[i] * dt0x;
+            const by = y - vy[i] * dt0y;
+            vx0[i] = bilerp(vx, bx, by) * config.VELOCITY_DISSIPATION;
+            vy0[i] = bilerp(vy, bx, by) * config.VELOCITY_DISSIPATION;
+          }
+        }
+        [vx, vx0] = [vx0, vx];
+        [vy, vy0] = [vy0, vy];
+      }
+
+      function solvePressure() {
+        for (let y = 1; y < simH - 1; y++) {
+          for (let x = 1; x < simW - 1; x++) {
+            const i = idx(x, y);
+            divergence[i] =
+              (vx[idx(x + 1, y)] - vx[idx(x - 1, y)] + vy[idx(x, y + 1)] - vy[idx(x, y - 1)]) * 0.5;
+            pressure[i] = 0;
+          }
+        }
+        for (let k = 0; k < config.PRESSURE_ITERATIONS; k++) {
+          for (let y = 1; y < simH - 1; y++) {
+            for (let x = 1; x < simW - 1; x++) {
+              const i = idx(x, y);
+              pressure0[i] =
+                (pressure[idx(x - 1, y)] +
+                  pressure[idx(x + 1, y)] +
+                  pressure[idx(x, y - 1)] +
+                  pressure[idx(x, y + 1)] -
+                  divergence[i]) * 0.25;
+            }
+          }
+          [pressure, pressure0] = [pressure0, pressure];
+        }
+        for (let y = 1; y < simH - 1; y++) {
+          for (let x = 1; x < simW - 1; x++) {
+            const i = idx(x, y);
+            vx[i] -= (pressure[idx(x + 1, y)] - pressure[idx(x - 1, y)]) * 0.5;
+            vy[i] -= (pressure[idx(x, y + 1)] - pressure[idx(x, y - 1)]) * 0.5;
+          }
+        }
+      }
+
+      function advectDye(dt) {
+        const dt0x = dt * (simW - 2);
+        const dt0y = dt * (simH - 2);
+        let maxVal = 0;
+        for (let y = 0; y < simH; y++) {
+          for (let x = 0; x < simW; x++) {
+            const i = idx(x, y);
+            const v = bilerp(dye, x - vx[i] * dt0x, y - vy[i] * dt0y) * config.DENSITY_DISSIPATION;
+            dye0[i] = v;
+            if (v > maxVal) maxVal = v;
+          }
+        }
+        [dye, dye0] = [dye0, dye];
+        return maxVal;
+      }
+
+      function renderPixels() {
+        const pixels = dyeImageData.data;
+        const invClamp = 1 / config.DYE_CLAMP;
+
+        for (let i = 0; i < cellCount; i++) {
+          const o = i * 4;
+          const raw = dye[i];
+          if (raw <= 0.002) {
+            pixels[o + 3] = 0;
+            continue;
+          }
+          const d = raw > config.DYE_CLAMP ? config.DYE_CLAMP : raw;
+          const t = d * invClamp;
+          // Darkroom teal ramp: #468278 (70,130,120) -> #7cc0b3 (124,192,179) -> #a6d6cc (166,214,204)
+          pixels[o] = (70 + t * 96) | 0;
+          pixels[o + 1] = (130 + t * 84) | 0;
+          pixels[o + 2] = (120 + t * 84) | 0;
+          pixels[o + 3] = Math.min(255, (d * 300) | 0);
+        }
+
+        dyeCtx.putImageData(dyeImageData, 0, 0);
+
+        pixelCtx.clearRect(0, 0, pixelCanvas.width, pixelCanvas.height);
+        pixelCtx.imageSmoothingEnabled = false;
+        pixelCtx.drawImage(dyeCanvas, 0, 0, pixelCanvas.width, pixelCanvas.height);
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(pixelCanvas, 0, 0, width, height);
+      }
+
+      function frame(now) {
+        if (lastTime === 0) lastTime = now;
+        const dt = clamp((now - lastTime) * 0.001, 0.001, 0.018);
+        lastTime = now;
+
+        const hasInput = now - pointer.lastInputAt < POINTER_IDLE_MS;
+
+        if (pointer.ready) {
+          pointer.smoothX += (pointer.targetX - pointer.smoothX) * config.FRICTION;
+          pointer.smoothY += (pointer.targetY - pointer.smoothY) * config.FRICTION;
+          const dx = pointer.smoothX - pointer.prevX;
+          const dy = pointer.smoothY - pointer.prevY;
+          const speed = Math.hypot(dx, dy);
+
+          if (hasInput && speed > POINTER_SPLAT_SPEED) {
+            const normX = clamp(pointer.smoothX / viewportW, 0, 1);
+            const normY = clamp(pointer.smoothY / viewportH, 0, 1);
+            const speedBoost = clamp(speed * 1.6, 0, 60);
+            const radius = config.SPLAT_RADIUS + speedBoost * config.SPEED_RADIUS_GAIN;
+            const force = config.SPLAT_FORCE + speedBoost * config.SPEED_FORCE_GAIN;
+            const intensity = config.COLOR_BASE_INTENSITY + speedBoost * config.COLOR_SPEED_INTENSITY;
+            addSplat(normX, normY, dx * force * dt, dy * force * dt, radius, intensity);
+          }
+
+          pointer.prevX = pointer.smoothX;
+          pointer.prevY = pointer.smoothY;
+        }
+
+        advectVelocity(dt);
+        solvePressure();
+        const maxDye = advectDye(dt);
+
+        if (!hasInput && maxDye < 0.004) {
+          ctx.clearRect(0, 0, width, height);
+          rafId = null;
+          lastTime = 0;
+          return;
+        }
+
+        renderPixels();
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function startLoop() {
+        if (rafId === null) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          if (!pointer.ready) {
+            pointer.smoothX = pointer.prevX = pointer.targetX = e.clientX;
+            pointer.smoothY = pointer.prevY = pointer.targetY = e.clientY;
+            pointer.ready = true;
+          } else {
+            pointer.targetX = e.clientX;
+            pointer.targetY = e.clientY;
+          }
+          pointer.lastInputAt = performance.now();
+          startLoop();
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
     })();
   </script>
 </body>
